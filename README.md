@@ -1,15 +1,66 @@
-# Control4 Drivers
+# Free Control4 Drivers — Greenfield Solutions
 
-Custom Control4 DriverWorks drivers.
+[![Free Drivers](https://img.shields.io/badge/License-Free%20to%20Use-2ea44f?style=for-the-badge)](https://github.com/ghctim/control4drivers)
+[![Latest Release](https://img.shields.io/github/v/release/ghctim/control4drivers?style=for-the-badge&label=Latest%20Release)](https://github.com/ghctim/control4drivers/releases)
+[![Donate with PayPal](https://img.shields.io/badge/Tip%20%2F%20Donate-PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/ghctim)
 
-## Drivers
+Welcome to the official repository of **free Control4 drivers from Greenfield Solutions**.  
+All drivers in this repository are provided free of charge for Control4 homeowners, dealers, and integrators.
 
-| Driver | Proxy | Latest Release | Description |
-| --- | --- | --- | --- |
-| [Holiday Lights Experience Button](holiday_lights_button/) | `uibutton` | `v1.0.0` | Multi-state Experience Button for grouping and controlling holiday lighting loads with smart Auto-Discovery, two-way state feedback, events, and schedule-ready commands. |
+> **Find these drivers helpful?** Consider leaving a tip to support ongoing development and maintenance:  
+> [![Donate via PayPal](https://img.shields.io/badge/Send%20a%20Tip%20via-PayPal.me-0070BA?style=flat-square&logo=paypal&logoColor=white)](https://paypal.me/ghctim)
 
-## Installing a Driver
+---
 
-1. Download the `.c4z` file from the [Releases](https://github.com/ghctim/control4drivers/releases) page (or from the driver's `dist/` folder).
-2. Copy the `.c4z` file into `Documents\Control4\Drivers\` on your Composer Pro machine.
-3. Add the driver in Composer Pro under **System Design → Local Drivers**.
+## Available Free Drivers
+
+| Driver | Proxy | Latest Version | Direct Download | Source & Docs |
+| --- | --- | --- | --- | --- |
+| **Holiday Lights Experience Button** | `uibutton` | `v1.0.0` | [holiday_lights_button.c4z](releases/holiday_lights_button.c4z) | [holiday_lights_button/](holiday_lights_button/) |
+
+---
+
+## Featured: Holiday Lights Experience Button
+
+A multi-state Control4 Experience Button that groups all of your holiday lighting loads into a single tap, Composer Pro Action, or Scheduled Event — complete with a smart Auto-Discover algorithm and two-way real-time state feedback.
+
+<p align="center">
+  <img src="holiday_lights_button/screenshots/button_states_preview.png" alt="Holiday Lights Experience Button Off and On States" width="640" />
+</p>
+
+- **Smart Auto-Discover:** Automatically finds lighting loads named *Tree*, *Christmas Tree*, *Xmas*, *Holiday Lights*, *Garland*, *Wreath*, *Icicles*, *Window Candles*, *Menorah*, *Halloween*, and more — while ignoring false positives like *Street Lamp*, *Pantry*, or *Treehouse*.
+- **Multi-Select Lighting Picker:** Easily add or remove any Control4 dimmer, switch, or smart outlet plug (`DEVICE_SELECTOR`).
+- **Two-Way Feedback:** Stays in sync when lights change externally (`Any Light On` or `All Lights On` mode).
+- **Schedules, Events & Actions:** Built-in commands (`Turn On`, `Turn Off`, `Toggle`, `Set State`, `Set Level`), Composer Pro Actions, Events, and Variables.
+
+See full setup instructions in [holiday_lights_button/README.md](holiday_lights_button/README.md).
+
+---
+
+## Quick Installation
+
+1. Download the `.c4z` driver file from the [`releases/`](releases/) folder or from the [GitHub Releases](https://github.com/ghctim/control4drivers/releases) page.
+2. Copy the `.c4z` file to your Composer Pro Drivers folder:
+   - Windows: `Documents\Control4\Drivers\`
+3. In **Composer Pro → System Design**, search **Local Drivers** and add the driver to your project.
+
+---
+
+## Repository Structure
+
+```text
+control4drivers/
+├── .github/FUNDING.yml              # GitHub Sponsor / Tip link
+├── releases/                        # Ready-to-install .c4z driver releases & release notes
+│   ├── holiday_lights_button.c4z    # Latest Holiday Lights driver
+│   └── holiday_lights_button/v1.0.0/
+└── holiday_lights_button/           # Driver source, icons, screenshots, tests & build scripts
+```
+
+---
+
+## Support Greenfield Solutions
+
+These drivers are shared freely with the Control4 community. If they save you time on a project or make your home smarter, tips are always appreciated!
+
+[![Donate with PayPal](https://img.shields.io/badge/Donate-PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/ghctim)
