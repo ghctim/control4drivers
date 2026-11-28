@@ -5,8 +5,8 @@
   <name>Holiday Lights</name>
   <model>Holiday Lights Experience Button</model>
   <created>11/27/2026 09:35 AM</created>
-  <modified>11/28/2026 08:02 AM</modified>
-  <version>101</version>
+  <modified>11/28/2026 08:13 AM</modified>
+  <version>102</version>
   <small>devices_sm/c4.gif</small>
   <large>devices_lg/c4.gif</large>
   <control>lua_gen</control>
