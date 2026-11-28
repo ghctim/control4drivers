@@ -25,6 +25,19 @@ local EVENT_IDS = {
 local STATE_OFF = "off"
 local STATE_ON  = "on"
 
+local ICON_SET_PREFIX = {
+  ["Christmas Tree"]   = "tree",
+  ["Holiday Wreath"]   = "wreath",
+  ["Chanukah Menorah"] = "menorah",
+}
+
+local function getIconStateId(logicalState)
+  local iconSet = Properties and Properties["Icon Set"] or "Christmas Tree"
+  local prefix = ICON_SET_PREFIX[iconSet] or "tree"
+  local suffix = (logicalState == STATE_ON) and STATE_ON or STATE_OFF
+  return prefix .. "_" .. suffix
+end
+
 -- Runtime state
 gState = STATE_OFF           -- Current visual/logical button state ("on" or "off")
 gSelectedLightIds = {}       -- Ordered list of numeric device IDs
@@ -279,7 +292,7 @@ local function pushIconState(newState, fireEvents)
   gState = (newState == STATE_ON) and STATE_ON or STATE_OFF
 
   if C4 and C4.SendToProxy then
-    C4:SendToProxy(PROXY_BINDING_ID, "ICON_CHANGED", { icon = gState })
+    C4:SendToProxy(PROXY_BINDING_ID, "ICON_CHANGED", { icon = getIconStateId(gState) })
   end
 
   local activeCount = 0
@@ -464,6 +477,8 @@ function OnPropertyChanged(strProperty)
     ApplySelectedLights(val)
   elseif strProperty == "Feedback Mode" then
     EvaluateAggregateState(true)
+  elseif strProperty == "Icon Set" then
+    pushIconState(gState, false)
   end
 end
 
@@ -549,6 +564,12 @@ function ExecuteCommand(strCommand, tParams)
       TurnOnHolidayLights(level, ramp)
     else
       TurnOffHolidayLights(ramp)
+    end
+  elseif strCommand == "Set Icon Set" then
+    local iconSet = tostring(tParams["Icon Set"] or "Christmas Tree")
+    if ICON_SET_PREFIX[iconSet] then
+      safeUpdateProperty("Icon Set", iconSet)
+      pushIconState(gState, false)
     end
   elseif strCommand == "Auto-Discover Holiday Lights" then
     RunAutoDiscover(false)

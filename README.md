@@ -16,7 +16,7 @@ All drivers in this repository are provided free of charge for Control4 homeowne
 
 | Driver | Proxy | Latest Version | Direct Download | Source & Docs |
 | --- | --- | --- | --- | --- |
-| **Holiday Lights Experience Button** | `uibutton` | `v1.0.0` | [holiday_lights_button.c4z](releases/holiday_lights_button.c4z) | [holiday_lights_button/](holiday_lights_button/) |
+| **Holiday Lights Experience Button** | `uibutton` | `v1.1.0` | [holiday_lights_button.c4z](releases/holiday_lights_button.c4z) | [holiday_lights_button/](holiday_lights_button/) |
 
 ---
 
@@ -28,6 +28,7 @@ A multi-state Control4 Experience Button that groups all of your holiday lightin
   <img src="holiday_lights_button/screenshots/button_states_preview.png" alt="Holiday Lights Experience Button Off and On States" width="640" />
 </p>
 
+- **Selectable Icon Sets:** Switch between **Christmas Tree**, **Holiday Wreath**, and **Chanukah Menorah** right from Composer Pro Properties (or via the `Set Icon Set` schedule command).
 - **Smart Auto-Discover:** Automatically finds lighting loads named *Tree*, *Christmas Tree*, *Xmas*, *Holiday Lights*, *Garland*, *Wreath*, *Icicles*, *Window Candles*, *Menorah*, *Halloween*, and more — while ignoring false positives like *Street Lamp*, *Pantry*, or *Treehouse*.
 - **Multi-Select Lighting Picker:** Easily add or remove any Control4 dimmer, switch, or smart outlet plug (`DEVICE_SELECTOR`).
 - **Two-Way Feedback:** Stays in sync when lights change externally (`Any Light On` or `All Lights On` mode).

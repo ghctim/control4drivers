@@ -1,7 +1,7 @@
 -- tests/test_driver.lua
 -- Unit & integration test suite for Holiday Lights Experience Button driver
 
-package.path = "/Users/msgreenf/.gemini/antigravity/scratch/c4-holiday-lights-button/src/?.lua;" .. package.path
+package.path = "/Users/msgreenf/.gemini/antigravity/scratch/control4drivers/holiday_lights_button/src/?.lua;" .. package.path
 
 local Matcher = require("holiday_matcher")
 
@@ -110,6 +110,7 @@ local variables    = {}
 local listeners    = {}
 
 Properties = {
+  ["Icon Set"] = "Christmas Tree",
   ["Selected Lights"] = "",
   ["Auto-Discover on Startup"] = "Enabled",
   ["Auto-Discover Mode"] = "Merge with Existing",
@@ -170,7 +171,7 @@ C4 = {
 }
 
 -- Load driver.lua
-dofile("/Users/msgreenf/.gemini/antigravity/scratch/c4-holiday-lights-button/src/driver.lua")
+dofile("/Users/msgreenf/.gemini/antigravity/scratch/control4drivers/holiday_lights_button/src/driver.lua")
 
 -- Startup lifecycle triggers Auto-Discover (should select 101, 102, 104 — NOT 103, 105)
 OnDriverInit()
@@ -192,7 +193,7 @@ assertEq(#sentToDevice, 3, "Sent command to all 3 holiday lights")
 assertEq(sentToDevice[1].cmd, "RAMP_TO_LEVEL", "Auto mode sends RAMP_TO_LEVEL when ramp > 0")
 assertEq(sentToDevice[1].params.LEVEL, 100, "Ramp level is 100")
 assertEq(sentToProxy[#sentToProxy].cmd, "ICON_CHANGED", "Updated UI button icon")
-assertEq(sentToProxy[#sentToProxy].params.icon, "on", "Icon state set to 'on'")
+assertEq(sentToProxy[#sentToProxy].params.icon, "tree_on", "Icon state set to 'tree_on'")
 assertEq(firedEvents[1], 1, "Fired Holiday Lights Turned On (ID 1)")
 assertEq(firedEvents[2], 3, "Fired Holiday Lights State Changed (ID 3)")
 assertEq(variables["HOLIDAY_LIGHTS_ON"], "1", "HOLIDAY_LIGHTS_ON is 1")
@@ -205,7 +206,7 @@ ReceivedFromProxy(5001, "SELECT", {})
 
 assertEq(#sentToDevice, 3, "Sent off command to all 3 lights")
 assertEq(sentToDevice[1].params.LEVEL, 0, "Ramp level is 0 for off")
-assertEq(sentToProxy[#sentToProxy].params.icon, "off", "Icon state set to 'off'")
+assertEq(sentToProxy[#sentToProxy].params.icon, "tree_off", "Icon state set to 'tree_off'")
 assertEq(firedEvents[1], 2, "Fired Holiday Lights Turned Off (ID 2)")
 assertEq(firedEvents[2], 3, "Fired Holiday Lights State Changed (ID 3)")
 
@@ -247,6 +248,21 @@ OnWatchedVariableChanged(102, 1000, "1")
 assertEq(gState, "off", "All Lights On: 2/3 lights on still 'off'")
 OnWatchedVariableChanged(104, 1000, "1")
 assertEq(gState, "on", "All Lights On: 3/3 lights on switches button to 'on'")
+
+-- Icon Set property switching: Holiday Wreath & Chanukah Menorah (currently gState == "on")
+Properties["Icon Set"] = "Holiday Wreath"
+OnPropertyChanged("Icon Set")
+assertEq(sentToProxy[#sentToProxy].params.icon, "wreath_on", "Wreath icon set updates live to 'wreath_on'")
+
+ExecuteCommand("Turn Off", {})
+assertEq(sentToProxy[#sentToProxy].params.icon, "wreath_off", "Wreath icon set updates to 'wreath_off'")
+
+ExecuteCommand("Set Icon Set", { ["Icon Set"] = "Chanukah Menorah" })
+assertEq(Properties["Icon Set"], "Chanukah Menorah", "Set Icon Set command updates property")
+assertEq(sentToProxy[#sentToProxy].params.icon, "menorah_off", "Menorah icon set updates live to 'menorah_off'")
+
+ExecuteCommand("Turn On", {})
+assertEq(sentToProxy[#sentToProxy].params.icon, "menorah_on", "Menorah icon set updates to 'menorah_on'")
 
 -- Action: CLEAR_LIGHTS
 ExecuteCommand("LUA_ACTION", { ACTION = "CLEAR_LIGHTS" })

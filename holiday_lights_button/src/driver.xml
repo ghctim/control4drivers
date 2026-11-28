@@ -5,8 +5,8 @@
   <name>Holiday Lights</name>
   <model>Holiday Lights Experience Button</model>
   <created>11/27/2026 09:35 AM</created>
-  <modified>11/27/2026 09:35 AM</modified>
-  <version>100</version>
+  <modified>11/28/2026 08:02 AM</modified>
+  <version>101</version>
   <small>devices_sm/c4.gif</small>
   <large>devices_lg/c4.gif</large>
   <control>lua_gen</control>
@@ -37,26 +37,58 @@
   <capabilities>
     <navigator_display_option proxybindingid="5001">
       <display_icons>
-        <Icon height="70" width="70">controller://driver/holiday_lights_button/icons/device/off_70.png</Icon>
-        <Icon height="90" width="90">controller://driver/holiday_lights_button/icons/device/off_90.png</Icon>
-        <Icon height="300" width="300">controller://driver/holiday_lights_button/icons/device/off_300.png</Icon>
-        <Icon height="512" width="512">controller://driver/holiday_lights_button/icons/device/off_512.png</Icon>
+        <Icon height="70" width="70">controller://driver/holiday_lights_button/icons/device/tree_off_70.png</Icon>
+        <Icon height="90" width="90">controller://driver/holiday_lights_button/icons/device/tree_off_90.png</Icon>
+        <Icon height="300" width="300">controller://driver/holiday_lights_button/icons/device/tree_off_300.png</Icon>
+        <Icon height="512" width="512">controller://driver/holiday_lights_button/icons/device/tree_off_512.png</Icon>
       </display_icons>
       <states>
-        <state id="off">
+        <state id="tree_off">
           <display_icons>
-            <Icon height="70" width="70">controller://driver/holiday_lights_button/icons/device/off_70.png</Icon>
-            <Icon height="90" width="90">controller://driver/holiday_lights_button/icons/device/off_90.png</Icon>
-            <Icon height="300" width="300">controller://driver/holiday_lights_button/icons/device/off_300.png</Icon>
-            <Icon height="512" width="512">controller://driver/holiday_lights_button/icons/device/off_512.png</Icon>
+            <Icon height="70" width="70">controller://driver/holiday_lights_button/icons/device/tree_off_70.png</Icon>
+            <Icon height="90" width="90">controller://driver/holiday_lights_button/icons/device/tree_off_90.png</Icon>
+            <Icon height="300" width="300">controller://driver/holiday_lights_button/icons/device/tree_off_300.png</Icon>
+            <Icon height="512" width="512">controller://driver/holiday_lights_button/icons/device/tree_off_512.png</Icon>
           </display_icons>
         </state>
-        <state id="on">
+        <state id="tree_on">
           <display_icons>
-            <Icon height="70" width="70">controller://driver/holiday_lights_button/icons/device/on_70.png</Icon>
-            <Icon height="90" width="90">controller://driver/holiday_lights_button/icons/device/on_90.png</Icon>
-            <Icon height="300" width="300">controller://driver/holiday_lights_button/icons/device/on_300.png</Icon>
-            <Icon height="512" width="512">controller://driver/holiday_lights_button/icons/device/on_512.png</Icon>
+            <Icon height="70" width="70">controller://driver/holiday_lights_button/icons/device/tree_on_70.png</Icon>
+            <Icon height="90" width="90">controller://driver/holiday_lights_button/icons/device/tree_on_90.png</Icon>
+            <Icon height="300" width="300">controller://driver/holiday_lights_button/icons/device/tree_on_300.png</Icon>
+            <Icon height="512" width="512">controller://driver/holiday_lights_button/icons/device/tree_on_512.png</Icon>
+          </display_icons>
+        </state>
+        <state id="wreath_off">
+          <display_icons>
+            <Icon height="70" width="70">controller://driver/holiday_lights_button/icons/device/wreath_off_70.png</Icon>
+            <Icon height="90" width="90">controller://driver/holiday_lights_button/icons/device/wreath_off_90.png</Icon>
+            <Icon height="300" width="300">controller://driver/holiday_lights_button/icons/device/wreath_off_300.png</Icon>
+            <Icon height="512" width="512">controller://driver/holiday_lights_button/icons/device/wreath_off_512.png</Icon>
+          </display_icons>
+        </state>
+        <state id="wreath_on">
+          <display_icons>
+            <Icon height="70" width="70">controller://driver/holiday_lights_button/icons/device/wreath_on_70.png</Icon>
+            <Icon height="90" width="90">controller://driver/holiday_lights_button/icons/device/wreath_on_90.png</Icon>
+            <Icon height="300" width="300">controller://driver/holiday_lights_button/icons/device/wreath_on_300.png</Icon>
+            <Icon height="512" width="512">controller://driver/holiday_lights_button/icons/device/wreath_on_512.png</Icon>
+          </display_icons>
+        </state>
+        <state id="menorah_off">
+          <display_icons>
+            <Icon height="70" width="70">controller://driver/holiday_lights_button/icons/device/menorah_off_70.png</Icon>
+            <Icon height="90" width="90">controller://driver/holiday_lights_button/icons/device/menorah_off_90.png</Icon>
+            <Icon height="300" width="300">controller://driver/holiday_lights_button/icons/device/menorah_off_300.png</Icon>
+            <Icon height="512" width="512">controller://driver/holiday_lights_button/icons/device/menorah_off_512.png</Icon>
+          </display_icons>
+        </state>
+        <state id="menorah_on">
+          <display_icons>
+            <Icon height="70" width="70">controller://driver/holiday_lights_button/icons/device/menorah_on_70.png</Icon>
+            <Icon height="90" width="90">controller://driver/holiday_lights_button/icons/device/menorah_on_90.png</Icon>
+            <Icon height="300" width="300">controller://driver/holiday_lights_button/icons/device/menorah_on_300.png</Icon>
+            <Icon height="512" width="512">controller://driver/holiday_lights_button/icons/device/menorah_on_512.png</Icon>
           </display_icons>
         </state>
       </states>
@@ -166,11 +198,38 @@
         </params>
       </command>
       <command>
+        <name>Set Icon Set</name>
+        <description>Set Holiday Lights Icon Set to PARAM{Icon Set}</description>
+        <params>
+          <param>
+            <name>Icon Set</name>
+            <type>LIST</type>
+            <items>
+              <item>Christmas Tree</item>
+              <item>Holiday Wreath</item>
+              <item>Chanukah Menorah</item>
+            </items>
+            <default>Christmas Tree</default>
+          </param>
+        </params>
+      </command>
+      <command>
         <name>Auto-Discover Holiday Lights</name>
         <description>Run Smart Auto-Discover for Holiday Lights</description>
       </command>
     </commands>
     <properties>
+      <property>
+        <name>Icon Set</name>
+        <type>LIST</type>
+        <items>
+          <item>Christmas Tree</item>
+          <item>Holiday Wreath</item>
+          <item>Chanukah Menorah</item>
+        </items>
+        <default>Christmas Tree</default>
+        <readonly>false</readonly>
+      </property>
       <property>
         <name>Selected Lights</name>
         <type>DEVICE_SELECTOR</type>

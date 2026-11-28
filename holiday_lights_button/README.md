@@ -13,9 +13,11 @@ A Control4 DriverWorks Experience Button (`uibutton` proxy) driver that groups a
   <img src="screenshots/button_states_preview.png" alt="Holiday Lights Experience Button Off and On Preview" width="640" />
 </p>
 
-| Off State (`state="off"`) | On State (`state="on"`) |
-| :---: | :---: |
-| <img src="screenshots/button_off.png" alt="Holiday Lights Off Icon" width="140" /> | <img src="screenshots/button_on.png" alt="Holiday Lights On Icon" width="140" /> |
+| Icon Set | Off State | On State |
+| :--- | :---: | :---: |
+| **Christmas Tree** | <img src="screenshots/tree_off.png" alt="Christmas Tree Off" width="96" /> | <img src="screenshots/tree_on.png" alt="Christmas Tree On" width="96" /> |
+| **Holiday Wreath** | <img src="screenshots/wreath_off.png" alt="Holiday Wreath Off" width="96" /> | <img src="screenshots/wreath_on.png" alt="Holiday Wreath On" width="96" /> |
+| **Chanukah Menorah** | <img src="screenshots/menorah_off.png" alt="Chanukah Menorah Off" width="96" /> | <img src="screenshots/menorah_on.png" alt="Chanukah Menorah On" width="96" /> |
 
 ## Features
 
