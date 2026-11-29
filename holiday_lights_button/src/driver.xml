@@ -5,8 +5,8 @@
   <name>Holiday Lights</name>
   <model>Holiday Lights Experience Button</model>
   <created>11/27/2026 09:35 AM</created>
-  <modified>11/29/2026 01:10 PM</modified>
-  <version>103</version>
+  <modified>11/29/2026 04:20 PM</modified>
+  <version>104</version>
   <small image_source="c4z">icons/device/experience_24.png</small>
   <large image_source="c4z">icons/device/experience_70.png</large>
   <control>lua_gen</control>
@@ -95,6 +95,38 @@
             <Icon height="90" width="90">controller://driver/holiday_lights_button/icons/device/menorah_on_90.png</Icon>
             <Icon height="300" width="300">controller://driver/holiday_lights_button/icons/device/menorah_on_300.png</Icon>
             <Icon height="512" width="512">controller://driver/holiday_lights_button/icons/device/menorah_on_512.png</Icon>
+          </display_icons>
+        </state>
+        <state id="snowman_off">
+          <display_icons>
+            <Icon height="70" width="70">controller://driver/holiday_lights_button/icons/device/snowman_off_70.png</Icon>
+            <Icon height="90" width="90">controller://driver/holiday_lights_button/icons/device/snowman_off_90.png</Icon>
+            <Icon height="300" width="300">controller://driver/holiday_lights_button/icons/device/snowman_off_300.png</Icon>
+            <Icon height="512" width="512">controller://driver/holiday_lights_button/icons/device/snowman_off_512.png</Icon>
+          </display_icons>
+        </state>
+        <state id="snowman_on">
+          <display_icons>
+            <Icon height="70" width="70">controller://driver/holiday_lights_button/icons/device/snowman_on_70.png</Icon>
+            <Icon height="90" width="90">controller://driver/holiday_lights_button/icons/device/snowman_on_90.png</Icon>
+            <Icon height="300" width="300">controller://driver/holiday_lights_button/icons/device/snowman_on_300.png</Icon>
+            <Icon height="512" width="512">controller://driver/holiday_lights_button/icons/device/snowman_on_512.png</Icon>
+          </display_icons>
+        </state>
+        <state id="house_off">
+          <display_icons>
+            <Icon height="70" width="70">controller://driver/holiday_lights_button/icons/device/house_off_70.png</Icon>
+            <Icon height="90" width="90">controller://driver/holiday_lights_button/icons/device/house_off_90.png</Icon>
+            <Icon height="300" width="300">controller://driver/holiday_lights_button/icons/device/house_off_300.png</Icon>
+            <Icon height="512" width="512">controller://driver/holiday_lights_button/icons/device/house_off_512.png</Icon>
+          </display_icons>
+        </state>
+        <state id="house_on">
+          <display_icons>
+            <Icon height="70" width="70">controller://driver/holiday_lights_button/icons/device/house_on_70.png</Icon>
+            <Icon height="90" width="90">controller://driver/holiday_lights_button/icons/device/house_on_90.png</Icon>
+            <Icon height="300" width="300">controller://driver/holiday_lights_button/icons/device/house_on_300.png</Icon>
+            <Icon height="512" width="512">controller://driver/holiday_lights_button/icons/device/house_on_512.png</Icon>
           </display_icons>
         </state>
       </states>
@@ -214,6 +246,8 @@
               <item>Christmas Tree</item>
               <item>Holiday Wreath</item>
               <item>Chanukah Menorah</item>
+              <item>Snowman</item>
+              <item>House with Lights</item>
             </items>
             <default>Christmas Tree</default>
           </param>
@@ -232,6 +266,8 @@
           <item>Christmas Tree</item>
           <item>Holiday Wreath</item>
           <item>Chanukah Menorah</item>
+          <item>Snowman</item>
+          <item>House with Lights</item>
         </items>
         <default>Christmas Tree</default>
         <readonly>false</readonly>

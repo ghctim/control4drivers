@@ -81,8 +81,8 @@ def draw_text(buf, w, h, text, cx, y_top, scale, rgb):
 def main():
     os.makedirs(OUT_DIR, exist_ok=True)
 
-    # Copy individual 512px icons for all 3 sets
-    for icon_set in ["tree", "wreath", "menorah"]:
+    # Copy individual 512px icons for all 5 sets
+    for icon_set in ["tree", "wreath", "menorah", "snowman", "house"]:
         for state in ["on", "off"]:
             src = os.path.join(ROOT, "src", "www", "icons", "device", f"{icon_set}_{state}_512.png")
             dst = os.path.join(OUT_DIR, f"{icon_set}_{state}.png")
@@ -90,31 +90,33 @@ def main():
                 f_out.write(f_in.read())
             print(f"Copied {dst}")
 
-    # Render composite 900x480 showcase: 3 columns (Tree, Wreath, Menorah) x 2 rows (Off, On)
-    W, H = 900, 480
+    # Render composite 1100x430 showcase: 5 columns x 2 rows (Off, On)
+    W, H = 1100, 430
     buf = bytearray(W * H * 4)
 
     sets = [
-        ("tree", "CHRISTMAS TREE"),
-        ("wreath", "HOLIDAY WREATH"),
-        ("menorah", "CHANUKAH MENORAH"),
+        ("tree", "TREE"),
+        ("wreath", "WREATH"),
+        ("menorah", "MENORAH"),
+        ("snowman", "SNOWMAN"),
+        ("house", "HOUSE"),
     ]
 
-    icon_size = 132
+    icon_size = 116
     rendered = {}
     for s, _ in sets:
         rendered[(s, False)] = gi.render_icon(icon_size, is_on=False, icon_set=s, samples=2)
         rendered[(s, True)] = gi.render_icon(icon_size, is_on=True, icon_set=s, samples=2)
 
     cards = []
-    col_w = 264
-    gap_x = 24
-    start_x = (W - (3 * col_w + 2 * gap_x)) // 2
+    col_w = 196
+    gap_x = 18
+    start_x = (W - (5 * col_w + 4 * gap_x)) // 2
     for ci, (s_key, s_label) in enumerate(sets):
         x0 = start_x + ci * (col_w + gap_x)
         x1 = x0 + col_w
-        cards.append((x0, 26, x1, 224, s_key, False, s_label, "OFF"))
-        cards.append((x0, 250, x1, 448, s_key, True, s_label, "ON"))
+        cards.append((x0, 22, x1, 202, s_key, False, s_label, "OFF"))
+        cards.append((x0, 226, x1, 406, s_key, True, s_label, "ON"))
 
     for y in range(H):
         for x in range(W):
@@ -129,7 +131,7 @@ def main():
                     if not is_on:
                         card_bg = (0.11, 0.13, 0.15, 1.0)
                         border_c = (0.24, 0.27, 0.31, 1.0)
-                    elif s_key == "menorah":
+                    elif s_key in ("menorah", "snowman", "house"):
                         card_bg = (0.08, 0.12, 0.22, 1.0)
                         border_c = (0.88, 0.75, 0.34, 0.85)
                     else:
@@ -161,9 +163,9 @@ def main():
                 buf[di + 1] = int((sg * sa + dg * (1.0 - sa)) * 255 + 0.5)
                 buf[di + 2] = int((sb * sa + db * (1.0 - sa)) * 255 + 0.5)
 
-        draw_text(buf, W, H, title, cx, y0 + 154, 2, (236, 240, 244))
+        draw_text(buf, W, H, title, cx, y0 + 138, 2, (236, 240, 244))
         sub_col = (242, 199, 77) if is_on else (142, 150, 162)
-        draw_text(buf, W, H, sub, cx, y0 + 174, 2, sub_col)
+        draw_text(buf, W, H, sub, cx, y0 + 158, 2, sub_col)
 
     out_path = os.path.join(OUT_DIR, "button_states_preview.png")
     gi.write_png(out_path, W, H, buf)

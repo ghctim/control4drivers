@@ -26,9 +26,11 @@ local STATE_OFF = "off"
 local STATE_ON  = "on"
 
 local ICON_SET_PREFIX = {
-  ["Christmas Tree"]   = "tree",
-  ["Holiday Wreath"]   = "wreath",
-  ["Chanukah Menorah"] = "menorah",
+  ["Christmas Tree"]    = "tree",
+  ["Holiday Wreath"]    = "wreath",
+  ["Chanukah Menorah"]  = "menorah",
+  ["Snowman"]           = "snowman",
+  ["House with Lights"] = "house",
 }
 
 local function getIconStateId(logicalState)

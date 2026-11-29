@@ -124,6 +124,16 @@ def badge_bg(nx: float, ny: float, is_on: bool, theme: str):
         if dist_c >= 0.435:
             return (0.95, 0.78, 0.30, 1.0)
         return (0.12 + 0.12 * glow, 0.18 + 0.12 * glow, 0.15 + 0.07 * glow, 1.0)
+    elif theme == "snowman":
+        # Frosty winter sky blue badge with warm gold ring
+        if dist_c >= 0.435:
+            return (0.95, 0.82, 0.36, 1.0)
+        return (0.08 + 0.12 * glow, 0.22 + 0.22 * glow, 0.38 + 0.24 * glow, 1.0)
+    elif theme == "house":
+        # Starry winter midnight-indigo badge with warm gold ring
+        if dist_c >= 0.435:
+            return (0.95, 0.80, 0.34, 1.0)
+        return (0.06 + 0.08 * glow, 0.10 + 0.12 * glow, 0.24 + 0.18 * glow, 1.0)
     else:
         # Deep festive midnight-emerald badge
         if dist_c >= 0.435:
@@ -407,10 +417,223 @@ def sample_menorah(nx: float, ny: float, is_on: bool):
     return color
 
 
+# =============================================================================
+# 4. SNOWMAN ICON
+# =============================================================================
+SNOWMAN_LIGHTS = [
+    (0.30, 0.43, (1.00, 0.32, 0.32)),
+    (0.24, 0.38, (1.00, 0.86, 0.28)),
+    (0.70, 0.43, (0.34, 0.84, 1.00)),
+    (0.76, 0.38, (1.00, 0.86, 0.28)),
+    (0.41, 0.67, (1.00, 0.88, 0.32)),
+    (0.59, 0.67, (0.38, 0.94, 0.56)),
+]
+
+SNOWFLAKES = [
+    (0.22, 0.26), (0.78, 0.25), (0.18, 0.58), (0.82, 0.58), (0.28, 0.78), (0.74, 0.78),
+]
+
+
+def sample_snowman(nx: float, ny: float, is_on: bool):
+    color = badge_bg(nx, ny, is_on, "snowman")
+    if color[3] == 0.0:
+        return color
+
+    # Soft frosty glow behind snowman when ON
+    if is_on:
+        aura_d = math.hypot((nx - 0.5) * 1.0, (ny - 0.56) * 1.0)
+        if aura_d < 0.38:
+            a = 0.26 * (1.0 - smoothstep(0.05, 0.38, aura_d))
+            color = blend(color, (0.78, 0.92, 1.0, a))
+
+    # Gentle snowfall dots in background when ON
+    if is_on:
+        for sx, sy in SNOWFLAKES:
+            if math.hypot(nx - sx, ny - sy) < 0.015:
+                color = blend(color, (0.92, 0.96, 1.0, 0.75))
+
+    # Stick arms
+    arm_l = dist_to_segment(nx, ny, 0.37, 0.52, 0.22, 0.41) < 0.014 or dist_to_segment(nx, ny, 0.26, 0.44, 0.24, 0.37) < 0.010
+    arm_r = dist_to_segment(nx, ny, 0.63, 0.52, 0.78, 0.41) < 0.014 or dist_to_segment(nx, ny, 0.74, 0.44, 0.76, 0.37) < 0.010
+    if arm_l or arm_r:
+        acol = (0.48, 0.30, 0.16, 1.0) if is_on else (0.34, 0.37, 0.41, 1.0)
+        color = blend(color, acol)
+
+    # Three snowballs: bottom, middle, head
+    balls = [
+        (0.50, 0.71, 0.165),
+        (0.50, 0.51, 0.125),
+        (0.50, 0.34, 0.095),
+    ]
+    for cx, cy, r in balls:
+        d = math.hypot(nx - cx, ny - cy)
+        if d <= r:
+            # Subtle 3D spherical shading
+            light_d = math.hypot((nx - (cx - r * 0.28)) / r, (ny - (cy - r * 0.28)) / r)
+            shade = clamp(1.0 - 0.24 * light_d, 0.72, 1.0)
+            if is_on:
+                scol = (0.94 * shade, 0.97 * shade, 1.00 * shade, 1.0)
+            else:
+                scol = (0.48 * shade, 0.52 * shade, 0.56 * shade, 1.0)
+            color = blend(color, scol)
+
+    # Crimson scarf around neck + hanging tail
+    scarf_neck = (0.39 <= nx <= 0.61 and 0.405 <= ny <= 0.455)
+    scarf_tail = (0.53 <= nx <= 0.60 and 0.44 <= ny <= 0.56)
+    if scarf_neck or scarf_tail:
+        sc_col = (0.88, 0.16, 0.20, 1.0) if is_on else (0.36, 0.39, 0.43, 1.0)
+        # Gold stripe accent on scarf
+        if is_on and (0.422 <= ny <= 0.435 or (scarf_tail and 0.52 <= ny <= 0.535)):
+            sc_col = (0.98, 0.82, 0.28, 1.0)
+        color = blend(color, sc_col)
+
+    # Top hat (brim + crown + red ribbon band)
+    if (0.37 <= nx <= 0.63 and 0.245 <= ny <= 0.275) or (0.415 <= nx <= 0.585 and 0.145 <= ny <= 0.25):
+        hcol = (0.14, 0.16, 0.20, 1.0) if is_on else (0.28, 0.30, 0.34, 1.0)
+        if is_on and 0.22 <= ny <= 0.245 and 0.415 <= nx <= 0.585:
+            hcol = (0.88, 0.16, 0.20, 1.0)
+        color = blend(color, hcol)
+
+    # Eyes & buttons
+    for ex, ey, er in [(0.465, 0.32, 0.015), (0.535, 0.32, 0.015), (0.50, 0.51, 0.016), (0.50, 0.57, 0.016), (0.50, 0.66, 0.017)]:
+        if math.hypot(nx - ex, ny - ey) < er:
+            color = blend(color, (0.12, 0.14, 0.18, 1.0) if is_on else (0.24, 0.26, 0.30, 1.0))
+
+    # Carrot nose
+    if point_in_triangle(nx, ny, 0.50, 0.34, 0.50, 0.368, 0.585, 0.354):
+        color = blend(color, (0.98, 0.52, 0.12, 1.0) if is_on else (0.42, 0.45, 0.49, 1.0))
+
+    # Festive glowing lights on arms & snow
+    for lx, ly, lcol in SNOWMAN_LIGHTS:
+        bd = math.hypot(nx - lx, ny - ly)
+        if is_on:
+            if bd < 0.075:
+                ga = 0.56 * (1.0 - smoothstep(0.010, 0.075, bd))
+                color = blend(color, (lcol[0], lcol[1], lcol[2], ga))
+            if bd < 0.022:
+                core = (0.55 + 0.45 * lcol[0], 0.55 + 0.45 * lcol[1], 0.55 + 0.45 * lcol[2], 1.0)
+                color = blend(color, core)
+        else:
+            if bd < 0.016:
+                color = blend(color, (0.24, 0.26, 0.30, 1.0))
+
+    return color
+
+
+# =============================================================================
+# 5. HOUSE WITH HOLIDAY LIGHTS ICON
+# =============================================================================
+HOUSE_LIGHTS = [
+    # Left roof slope
+    (0.22, 0.48, (1.00, 0.30, 0.30)),
+    (0.29, 0.41, (1.00, 0.86, 0.26)),
+    (0.36, 0.34, (0.30, 0.82, 1.00)),
+    (0.43, 0.27, (0.36, 0.94, 0.54)),
+    # Roof peak
+    (0.50, 0.20, (1.00, 0.88, 0.30)),
+    # Right roof slope
+    (0.57, 0.27, (1.00, 0.30, 0.30)),
+    (0.64, 0.34, (1.00, 0.86, 0.26)),
+    (0.71, 0.41, (0.30, 0.82, 1.00)),
+    (0.78, 0.48, (0.36, 0.94, 0.54)),
+    # Horizontal eave line
+    (0.30, 0.51, (0.36, 0.94, 0.54)),
+    (0.40, 0.51, (1.00, 0.30, 0.30)),
+    (0.50, 0.51, (1.00, 0.88, 0.30)),
+    (0.60, 0.51, (0.30, 0.82, 1.00)),
+    (0.70, 0.51, (1.00, 0.30, 0.30)),
+]
+
+
+def sample_house(nx: float, ny: float, is_on: bool):
+    color = badge_bg(nx, ny, is_on, "house")
+    if color[3] == 0.0:
+        return color
+
+    # Soft warm ambient glow around house when ON
+    if is_on:
+        aura_d = math.hypot((nx - 0.5) * 0.95, (ny - 0.54) * 1.1)
+        if aura_d < 0.40:
+            a = 0.24 * (1.0 - smoothstep(0.06, 0.40, aura_d))
+            color = blend(color, (1.0, 0.84, 0.38, a))
+
+    # Ground snow bank inside lower circle (clipped inside golden ring)
+    if ny >= 0.77 and math.hypot(nx - 0.5, ny - 0.5) < 0.435:
+        gcol = (0.86, 0.92, 0.98, 1.0) if is_on else (0.30, 0.33, 0.37, 1.0)
+        color = blend(color, gcol)
+
+    # Chimney (right side of roof)
+    if 0.62 <= nx <= 0.70 and 0.25 <= ny <= 0.42:
+        ch_col = (0.56, 0.24, 0.22, 1.0) if is_on else (0.36, 0.39, 0.43, 1.0)
+        color = blend(color, ch_col)
+
+    # House main body
+    if 0.24 <= nx <= 0.76 and 0.49 <= ny <= 0.79:
+        wall_col = (0.24, 0.32, 0.46, 1.0) if is_on else (0.34, 0.37, 0.41, 1.0)
+        color = blend(color, wall_col)
+
+    # Roof triangle (gable)
+    if point_in_triangle(nx, ny, 0.50, 0.19, 0.16, 0.52, 0.84, 0.52):
+        roof_col = (0.18, 0.24, 0.36, 1.0) if is_on else (0.42, 0.45, 0.50, 1.0)
+        # Snow trim along top edge of roof
+        d_left = dist_to_segment(nx, ny, 0.50, 0.19, 0.16, 0.52)
+        d_right = dist_to_segment(nx, ny, 0.50, 0.19, 0.84, 0.52)
+        if min(d_left, d_right) < 0.022:
+            roof_col = (0.92, 0.96, 1.0, 1.0) if is_on else (0.52, 0.56, 0.60, 1.0)
+        color = blend(color, roof_col)
+
+    # Front door (center)
+    if 0.45 <= nx <= 0.55 and 0.62 <= ny <= 0.79:
+        dcol = (0.58, 0.20, 0.18, 1.0) if is_on else (0.26, 0.28, 0.32, 1.0)
+        color = blend(color, dcol)
+        # Mini wreath on the front door!
+        wd = math.hypot(nx - 0.50, ny - 0.68)
+        if 0.012 <= wd <= 0.028:
+            color = blend(color, (0.14, 0.64, 0.28, 1.0) if is_on else (0.38, 0.41, 0.45, 1.0))
+
+    # Left & Right glowing windows with windowpanes
+    windows = [
+        (0.29, 0.57, 0.40, 0.68),
+        (0.60, 0.57, 0.71, 0.68),
+    ]
+    for wx0, wy0, wx1, wy1 in windows:
+        if is_on:
+            wcx, wcy = (wx0 + wx1) * 0.5, (wy0 + wy1) * 0.5
+            wd = math.hypot(nx - wcx, ny - wcy)
+            if wd < 0.12:
+                ga = 0.28 * (1.0 - smoothstep(0.04, 0.12, wd))
+                color = blend(color, (1.0, 0.86, 0.36, ga))
+        if wx0 <= nx <= wx1 and wy0 <= ny <= wy1:
+            wcol = (1.0, 0.88, 0.42, 1.0) if is_on else (0.24, 0.26, 0.30, 1.0)
+            # Window muntin crossbars
+            wcx, wcy = (wx0 + wx1) * 0.5, (wy0 + wy1) * 0.5
+            if abs(nx - wcx) < 0.008 or abs(ny - wcy) < 0.008:
+                wcol = (0.22, 0.28, 0.38, 1.0) if is_on else (0.32, 0.35, 0.39, 1.0)
+            color = blend(color, wcol)
+
+    # Festive roofline & eave bulbs
+    for lx, ly, lcol in HOUSE_LIGHTS:
+        bd = math.hypot(nx - lx, ny - ly)
+        if is_on:
+            if bd < 0.068:
+                ga = 0.56 * (1.0 - smoothstep(0.010, 0.068, bd))
+                color = blend(color, (lcol[0], lcol[1], lcol[2], ga))
+            if bd < 0.020:
+                core = (0.55 + 0.45 * lcol[0], 0.55 + 0.45 * lcol[1], 0.55 + 0.45 * lcol[2], 1.0)
+                color = blend(color, core)
+        else:
+            if bd < 0.015:
+                color = blend(color, (0.26, 0.28, 0.32, 1.0))
+
+    return color
+
+
 SAMPLERS = {
     "tree": sample_tree,
     "wreath": sample_wreath,
     "menorah": sample_menorah,
+    "snowman": sample_snowman,
+    "house": sample_house,
 }
 
 
@@ -445,7 +668,7 @@ def render_icon(size: int, is_on: bool, icon_set: str = "tree", samples: int = 3
 
 def main() -> None:
     sizes = [70, 90, 300, 512]
-    for icon_set in ["tree", "wreath", "menorah"]:
+    for icon_set in ["tree", "wreath", "menorah", "snowman", "house"]:
         for size in sizes:
             samples = 4 if size <= 90 else 2
             for state_name, is_on in [("on", True), ("off", False)]:

@@ -264,6 +264,19 @@ assertEq(sentToProxy[#sentToProxy].params.icon, "menorah_off", "Menorah icon set
 ExecuteCommand("Turn On", {})
 assertEq(sentToProxy[#sentToProxy].params.icon, "menorah_on", "Menorah icon set updates to 'menorah_on'")
 
+ExecuteCommand("Set Icon Set", { ["Icon Set"] = "Snowman" })
+assertEq(sentToProxy[#sentToProxy].params.icon, "snowman_on", "Snowman icon set updates live to 'snowman_on'")
+
+ExecuteCommand("Turn Off", {})
+assertEq(sentToProxy[#sentToProxy].params.icon, "snowman_off", "Snowman icon set updates to 'snowman_off'")
+
+Properties["Icon Set"] = "House with Lights"
+OnPropertyChanged("Icon Set")
+assertEq(sentToProxy[#sentToProxy].params.icon, "house_off", "House with Lights icon set updates live to 'house_off'")
+
+ExecuteCommand("Turn On", {})
+assertEq(sentToProxy[#sentToProxy].params.icon, "house_on", "House with Lights icon set updates to 'house_on'")
+
 -- Action: CLEAR_LIGHTS
 ExecuteCommand("LUA_ACTION", { ACTION = "CLEAR_LIGHTS" })
 assertEq(Properties["Selected Lights"], "", "CLEAR_LIGHTS empties Selected Lights")
