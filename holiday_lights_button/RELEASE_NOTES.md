@@ -1,4 +1,4 @@
-# v1.1.1 (Build 102) — Driver Documentation Tip Link
+# v1.1.2 (Build 103) — Fix Experience Button Visibility Under Comfort
 
 *Free Control4 Driver by **Greenfield Solutions**.*
 
@@ -6,24 +6,17 @@
   <img src="https://raw.githubusercontent.com/ghctim/control4drivers/main/holiday_lights_button/screenshots/button_states_preview.png" alt="Holiday Lights Experience Button — Christmas Tree, Holiday Wreath, and Chanukah Menorah Icon Sets" width="720" />
 </p>
 
-## What's New in v1.1.1 (Build 102)
+## What's Fixed in v1.1.2 (Build 103)
 
-- **In-Driver Tip / Donate Link:** Added a clickable **Tip Me via PayPal** link (`https://paypal.me/ghctim`) and repository link directly inside the Composer Pro driver Documentation tab (`www/documentation.rtf`).
-- **Build Number Incremented:** Driver `<version>` bumped to `102` (`v1.1.1`).
+- **Comfort Category Visibility Fix:** Added `<navigator_categories><category>Comfort</category></navigator_categories>`, `<composer_categories><category>Comfort</category></composer_categories>`, and `<OnlineCategory>comfort</OnlineCategory>` to `driver.xml` so the Experience Button properly appears under **Comfort** in Composer Pro and Control4 Navigators.
+- **Bundled `.c4z` Icon Source Fix:** Added `image_source="c4z"` to `<proxy>`, `<small>`, and `<large>` (and normalized `primary="True"`) so Control4 Director reliably loads the bundled multi-state icons from the `.c4z` package.
+- **Build Number Incremented:** Driver `<version>` bumped to `103` (`v1.1.2`).
 
-## Included Icon Sets
+## Updating in Composer Pro
 
-| Icon Set | Off State | On State |
-| :--- | :---: | :---: |
-| **Christmas Tree** | <img src="https://raw.githubusercontent.com/ghctim/control4drivers/main/holiday_lights_button/screenshots/tree_off.png" alt="Christmas Tree Off" width="88" /> | <img src="https://raw.githubusercontent.com/ghctim/control4drivers/main/holiday_lights_button/screenshots/tree_on.png" alt="Christmas Tree On" width="88" /> |
-| **Holiday Wreath** | <img src="https://raw.githubusercontent.com/ghctim/control4drivers/main/holiday_lights_button/screenshots/wreath_off.png" alt="Holiday Wreath Off" width="88" /> | <img src="https://raw.githubusercontent.com/ghctim/control4drivers/main/holiday_lights_button/screenshots/wreath_on.png" alt="Holiday Wreath On" width="88" /> |
-| **Chanukah Menorah** | <img src="https://raw.githubusercontent.com/ghctim/control4drivers/main/holiday_lights_button/screenshots/menorah_off.png" alt="Chanukah Menorah Off" width="88" /> | <img src="https://raw.githubusercontent.com/ghctim/control4drivers/main/holiday_lights_button/screenshots/menorah_on.png" alt="Chanukah Menorah On" width="88" /> |
-
-## Installation
-
-1. Download **`holiday_lights_button.c4z`** from the Assets section below.
-2. Copy it to `Documents\Control4\Drivers\` on your Composer Pro machine.
-3. Update or add **Holiday Lights** in Composer Pro.
+1. Download **`holiday_lights_button.c4z`** from the Assets section below and copy it to `Documents\Control4\Drivers\`.
+2. Update or re-add the **Holiday Lights** driver in Composer Pro.
+3. Open **Room → Navigator → Comfort**, confirm **Holiday Lights** is shown (move from Hidden to Visible if needed), and click **File → Refresh Navigators**.
 
 ---
 

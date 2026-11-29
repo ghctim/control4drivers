@@ -16,7 +16,7 @@ All drivers in this repository are provided free of charge for Control4 homeowne
 
 | Driver | Proxy | Latest Version | Direct Download | Source & Docs |
 | --- | --- | --- | --- | --- |
-| **Holiday Lights Experience Button** | `uibutton` | `v1.1.1` (Build 102) | [holiday_lights_button.c4z](releases/holiday_lights_button.c4z) | [holiday_lights_button/](holiday_lights_button/) |
+| **Holiday Lights Experience Button** | `uibutton` | `v1.1.2` (Build 103) | [holiday_lights_button.c4z](releases/holiday_lights_button.c4z) | [holiday_lights_button/](holiday_lights_button/) |
 
 ---
 

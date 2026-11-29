@@ -5,17 +5,23 @@
   <name>Holiday Lights</name>
   <model>Holiday Lights Experience Button</model>
   <created>11/27/2026 09:35 AM</created>
-  <modified>11/28/2026 08:13 AM</modified>
-  <version>102</version>
-  <small>devices_sm/c4.gif</small>
-  <large>devices_lg/c4.gif</large>
+  <modified>11/29/2026 01:10 PM</modified>
+  <version>103</version>
+  <small image_source="c4z">icons/device/experience_24.png</small>
+  <large image_source="c4z">icons/device/experience_70.png</large>
   <control>lua_gen</control>
   <controlmethod>other</controlmethod>
   <driver>DriverWorks</driver>
   <combo>True</combo>
-  <OnlineCategory>others</OnlineCategory>
+  <OnlineCategory>comfort</OnlineCategory>
+  <composer_categories>
+    <category>Comfort</category>
+  </composer_categories>
+  <navigator_categories>
+    <category>Comfort</category>
+  </navigator_categories>
   <proxies qty="1">
-    <proxy proxybindingid="5001" name="Holiday Lights" primary="true">uibutton</proxy>
+    <proxy proxybindingid="5001" name="Holiday Lights" primary="True" image_source="c4z">uibutton</proxy>
   </proxies>
   <connections>
     <connection>
