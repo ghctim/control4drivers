@@ -2,6 +2,7 @@
 
 [![Free Drivers](https://img.shields.io/badge/License-Free%20to%20Use-2ea44f?style=for-the-badge)](https://github.com/ghctim/control4drivers)
 [![Latest Release](https://img.shields.io/github/v/release/ghctim/control4drivers?style=for-the-badge&label=Latest%20Release)](https://github.com/ghctim/control4drivers/releases)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/greenfieldsolutions)
 [![Donate with PayPal](https://img.shields.io/badge/Tip%20%2F%20Donate-PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/ghctim)
 
 Welcome to the official repository of **free Control4 drivers from Greenfield Solutions**.  
@@ -64,4 +65,5 @@ control4drivers/
 
 These drivers are shared freely with the Control4 community. If they save you time on a project or make your home smarter, tips are always appreciated!
 
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/greenfieldsolutions)
 [![Donate with PayPal](https://img.shields.io/badge/Donate-PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/ghctim)
