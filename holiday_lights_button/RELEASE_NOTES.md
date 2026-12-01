@@ -1,4 +1,4 @@
-# v1.2.1 (Build 105) — Bug Fix: Official Snap One `uibutton` Experience Button Schema
+# v1.2.2 (Build 106) — Bug Fix: Self-Contained `driver.lua` + Comfort Category
 
 *Free Control4 Driver by **Greenfield Solutions**.*
 
@@ -6,19 +6,17 @@
   <img src="https://raw.githubusercontent.com/ghctim/control4drivers/main/holiday_lights_button/screenshots/button_states_preview.png" alt="Holiday Lights Experience Button — All 5 Selectable Icon Sets" width="760" />
 </p>
 
-## Bug Fixes in v1.2.1 (Build 105)
+## Bug Fixes in v1.2.2 (Build 106)
 
-Aligned `driver.xml` and `driver.lua` directly to Snap One's official `uibutton` Experience Button specification (`snap-one/docs-driverworks-proxyprotocol-uibutton`):
-
-- **Fixed `<display_icons>` `<state>` Structure:** Moved `<state id="...">` tags directly inside `<display_icons>` (removing the invalid `<states>` wrapper and nested `<display_icons>` tags that prevented Director from registering the Experience Button icons/states).
-- **Fixed `uibutton` Binding `5001` & Proxy Registration:** Updated `<connection>` 5001 (`<connectionname>UIBUTTON</connectionname>`, `<audiosource>True</audiosource>`, `<videosource>True</videosource>`, `<linelevel>True</linelevel>`), added `large_image="icons/device_lg.png"` and `small_image="icons/device_sm.png"` on `<proxy>`, and removed incompatible top-level `<combo>` / `<OnlineCategory>` / `<navigator_categories>` tags so the button natively registers in Composer Pro's **Room → Navigator → Comfort** (and Watch/Listen/Security) menus.
-- **Added `icon_description` to `ICON_CHANGED`:** Sends `{ icon = ..., icon_description = "On" | "Off" }` to binding `5001` for List Navigator compatibility.
+- **Eliminated `require("holiday_matcher")` Startup Crash:** Inlined the smart holiday lighting pattern-matching engine directly into `driver.lua` so the `.c4z` is 100% self-contained with zero external `require()` calls (Control4 Director's Lua runtime can fail to resolve un-squished external `.lua` modules).
+- **Combined Fixed `<display_icons>` + Comfort Categories:** Restored `<composer_categories><category>Comfort</category></composer_categories>` and `<navigator_categories><category>Comfort</category></navigator_categories>` alongside the corrected `<display_icons><state><Icon>` structure and official binding `5001` (`UIBUTTON`).
+- **Added `<default />` on `Selected Lights` (`DEVICE_SELECTOR`):** Matches Control4's `DEVICE_SELECTOR` property schema.
 
 ## Updating in Composer Pro
 
 1. Download **`holiday_lights_button.c4z`** from the Assets section below and copy it to `Documents\Control4\Drivers\`.
-2. Delete the previous driver instance (or update driver) and add **Holiday Lights** to a room in Composer Pro.
-3. Select the room → **Properties → Navigator → Comfort** → click **Modify…** → move **Holiday Lights** to **Visible**, then run **File → Refresh Navigators**.
+2. Delete the old instance of **Holiday Lights** from your project and add the new **v1.2.2 (Build 106)** driver to a room.
+3. Select the room → **Properties → Navigator → Comfort → Modify…** → move **Holiday Lights** to **Visible**, then run **File → Refresh Navigators**.
 
 ---
 

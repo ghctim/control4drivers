@@ -4,8 +4,9 @@ Download ready-to-install `.c4z` drivers below, or view full version history on 
 
 ## Latest Builds
 
-- **Holiday Lights Experience Button (v1.2.1 / Build 105):**
+- **Holiday Lights Experience Button (v1.2.2 / Build 106):**
   - Latest `.c4z`: [holiday_lights_button.c4z](holiday_lights_button.c4z)
+  - v1.2.2 archive: [holiday_lights_button/v1.2.2/holiday_lights_button.c4z](holiday_lights_button/v1.2.2/holiday_lights_button.c4z) ([Release Notes](holiday_lights_button/v1.2.2/RELEASE_NOTES.md))
   - v1.2.1 archive: [holiday_lights_button/v1.2.1/holiday_lights_button.c4z](holiday_lights_button/v1.2.1/holiday_lights_button.c4z) ([Release Notes](holiday_lights_button/v1.2.1/RELEASE_NOTES.md))
   - v1.2.0 archive: [holiday_lights_button/v1.2.0/holiday_lights_button.c4z](holiday_lights_button/v1.2.0/holiday_lights_button.c4z) ([Release Notes](holiday_lights_button/v1.2.0/RELEASE_NOTES.md))
   - v1.1.2 archive: [holiday_lights_button/v1.1.2/holiday_lights_button.c4z](holiday_lights_button/v1.1.2/holiday_lights_button.c4z) ([Release Notes](holiday_lights_button/v1.1.2/RELEASE_NOTES.md))

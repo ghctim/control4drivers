@@ -11,7 +11,7 @@ rm -f "$OUT_FILE"
 
 (
   cd "$SRC_DIR"
-  zip -r "$OUT_FILE" driver.xml driver.lua holiday_matcher.lua www/
+  zip -r "$OUT_FILE" driver.xml driver.lua www/
 )
 
 echo "Built Control4 driver package: $OUT_FILE"

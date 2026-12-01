@@ -5,8 +5,14 @@
   <manufacturer>Greenfield Solutions</manufacturer>
   <copyright>Copyright 2026 Greenfield Solutions. Free Control4 Driver. All rights reserved.</copyright>
   <created>11/27/2026 09:35</created>
-  <modified>12/01/2026 07:45</modified>
-  <version>105</version>
+  <modified>12/01/2026 08:08</modified>
+  <version>106</version>
+  <composer_categories>
+    <category>Comfort</category>
+  </composer_categories>
+  <navigator_categories>
+    <category>Comfort</category>
+  </navigator_categories>
   <capabilities>
     <navigator_display_option proxybindingid="5001">
       <display_icons>
@@ -202,14 +208,15 @@
       <property>
         <name>Selected Lights</name>
         <type>DEVICE_SELECTOR</type>
+        <readonly>false</readonly>
+        <default />
+        <multiselect>true</multiselect>
         <items>
+          <item>light.c4i</item>
           <item>light_v2.c4i</item>
           <item>light_v2.c4z</item>
-          <item>light.c4i</item>
           <item>outlet_light.c4i</item>
         </items>
-        <multiselect>true</multiselect>
-        <readonly>false</readonly>
       </property>
       <property>
         <name>Auto-Discover on Startup</name>
