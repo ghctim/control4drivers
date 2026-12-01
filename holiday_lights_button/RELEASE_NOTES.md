@@ -1,4 +1,4 @@
-# v1.2.0 (Build 104) — New Snowman & House with Lights Icon Sets
+# v1.2.1 (Build 105) — Bug Fix: Official Snap One `uibutton` Experience Button Schema
 
 *Free Control4 Driver by **Greenfield Solutions**.*
 
@@ -6,23 +6,19 @@
   <img src="https://raw.githubusercontent.com/ghctim/control4drivers/main/holiday_lights_button/screenshots/button_states_preview.png" alt="Holiday Lights Experience Button — All 5 Selectable Icon Sets" width="760" />
 </p>
 
-## What's New in v1.2.0 (Build 104)
+## Bug Fixes in v1.2.1 (Build 105)
 
-Added **2 new multi-state icon sets** to the **`Icon Set`** property (and **`Set Icon Set`** schedule/programming command), bringing the total to **5 selectable icon sets**:
+Aligned `driver.xml` and `driver.lua` directly to Snap One's official `uibutton` Experience Button specification (`snap-one/docs-driverworks-proxyprotocol-uibutton`):
 
-| Icon Set | Off State | On State | Description |
-| :--- | :---: | :---: | :--- |
-| **Christmas Tree** | <img src="https://raw.githubusercontent.com/ghctim/control4drivers/main/holiday_lights_button/screenshots/tree_off.png" alt="Christmas Tree Off" width="84" /> | <img src="https://raw.githubusercontent.com/ghctim/control4drivers/main/holiday_lights_button/screenshots/tree_on.png" alt="Christmas Tree On" width="84" /> | Evergreen tree with golden star topper and multicolor glowing lights |
-| **Holiday Wreath** | <img src="https://raw.githubusercontent.com/ghctim/control4drivers/main/holiday_lights_button/screenshots/wreath_off.png" alt="Holiday Wreath Off" width="84" /> | <img src="https://raw.githubusercontent.com/ghctim/control4drivers/main/holiday_lights_button/screenshots/wreath_on.png" alt="Holiday Wreath On" width="84" /> | Scalloped evergreen wreath with crimson bow, gold garland, and glowing bulbs |
-| **Chanukah Menorah** | <img src="https://raw.githubusercontent.com/ghctim/control4drivers/main/holiday_lights_button/screenshots/menorah_off.png" alt="Chanukah Menorah Off" width="84" /> | <img src="https://raw.githubusercontent.com/ghctim/control4drivers/main/holiday_lights_button/screenshots/menorah_on.png" alt="Chanukah Menorah On" width="84" /> | 9-branch golden Hanukkiah on a royal midnight-blue badge with glowing flames |
-| **Snowman** *(New!)* | <img src="https://raw.githubusercontent.com/ghctim/control4drivers/main/holiday_lights_button/screenshots/snowman_off.png" alt="Snowman Off" width="84" /> | <img src="https://raw.githubusercontent.com/ghctim/control4drivers/main/holiday_lights_button/screenshots/snowman_on.png" alt="Snowman On" width="84" /> | Festive snowman with top hat, crimson scarf, snowfall, and glowing lights |
-| **House with Lights** *(New!)* | <img src="https://raw.githubusercontent.com/ghctim/control4drivers/main/holiday_lights_button/screenshots/house_off.png" alt="House with Lights Off" width="84" /> | <img src="https://raw.githubusercontent.com/ghctim/control4drivers/main/holiday_lights_button/screenshots/house_on.png" alt="House with Lights On" width="84" /> | Exterior winter home with glowing warm windows and multicolor roofline & eave lights |
+- **Fixed `<display_icons>` `<state>` Structure:** Moved `<state id="...">` tags directly inside `<display_icons>` (removing the invalid `<states>` wrapper and nested `<display_icons>` tags that prevented Director from registering the Experience Button icons/states).
+- **Fixed `uibutton` Binding `5001` & Proxy Registration:** Updated `<connection>` 5001 (`<connectionname>UIBUTTON</connectionname>`, `<audiosource>True</audiosource>`, `<videosource>True</videosource>`, `<linelevel>True</linelevel>`), added `large_image="icons/device_lg.png"` and `small_image="icons/device_sm.png"` on `<proxy>`, and removed incompatible top-level `<combo>` / `<OnlineCategory>` / `<navigator_categories>` tags so the button natively registers in Composer Pro's **Room → Navigator → Comfort** (and Watch/Listen/Security) menus.
+- **Added `icon_description` to `ICON_CHANGED`:** Sends `{ icon = ..., icon_description = "On" | "Off" }` to binding `5001` for List Navigator compatibility.
 
-## Installation / Upgrading
+## Updating in Composer Pro
 
-1. Download **`holiday_lights_button.c4z`** from the Assets section below.
-2. Copy it to `Documents\Control4\Drivers\` on your Composer Pro machine.
-3. Update or add **Holiday Lights** in Composer Pro, pick your preferred **Icon Set**, and run **File → Refresh Navigators**.
+1. Download **`holiday_lights_button.c4z`** from the Assets section below and copy it to `Documents\Control4\Drivers\`.
+2. Delete the previous driver instance (or update driver) and add **Holiday Lights** to a room in Composer Pro.
+3. Select the room → **Properties → Navigator → Comfort** → click **Modify…** → move **Holiday Lights** to **Visible**, then run **File → Refresh Navigators**.
 
 ---
 

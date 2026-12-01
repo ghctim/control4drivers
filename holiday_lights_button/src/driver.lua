@@ -294,7 +294,10 @@ local function pushIconState(newState, fireEvents)
   gState = (newState == STATE_ON) and STATE_ON or STATE_OFF
 
   if C4 and C4.SendToProxy then
-    C4:SendToProxy(PROXY_BINDING_ID, "ICON_CHANGED", { icon = getIconStateId(gState) })
+    C4:SendToProxy(PROXY_BINDING_ID, "ICON_CHANGED", {
+      icon = getIconStateId(gState),
+      icon_description = (gState == STATE_ON) and "On" or "Off",
+    })
   end
 
   local activeCount = 0
