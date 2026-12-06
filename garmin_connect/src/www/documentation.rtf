@@ -1,0 +1,28 @@
+{\rtf1\ansi\deff0
+{\fonttbl{\f0 Segoe UI;}{\f1 Consolas;}}
+\fs28\b Garmin Connect Personal API Driver for Control4\b0\fs20\par
+Copyright 2026 Greenfield Solutions. Free Control4 Driver.\par
+\par
+\b Overview\b0\par
+This headless Control4 driver connects directly to the official Garmin Connect Personal API (personal.connectapi.garmin.com) with no cloud relay required. Add one instance per household member to drive smart home automations from Garmin Sleep Coach bedtime recommendations, Body Battery, sleep score, HRV, step goals, and workouts.\par
+\par
+\b Quick Setup\b0\par
+1. Generate a Personal API Key (PAT) at https://connect.garmin.com/app/settings/personalApiToken and copy it immediately.\par
+2. Add this driver in Composer Pro (System Design) and paste the key into the \b Personal API Key (PAT)\b0  property.\par
+3. Verify \b Auth Status\b0  changes to \b Connected\b0 .\par
+4. Wire up a Push Notification on the \b API Key Expired\b0  event so Control4 notifies you when your PAT reaches its expiration window.\par
+\par
+\b Key Programming Events\b0\par
+- \b API Key Expired\b0 : Fires on HTTP 401/403 so you know when to rotate your Garmin PAT.\par
+- \b Connection Restored\b0 : Fires when Garmin polling recovers after an error or expired key.\par
+- \b Wind-Down Time Reached\b0 : Fires N minutes before Garmin's recommended bedtime start.\par
+- \b Recommended Bedtime Started / Window Ended\b0 : Fires at the start and end of Garmin's Sleep Coach bedtime window.\par
+- \b Morning Sleep Synced\b0 : Fires once per day when today's confirmed sleep finishes syncing.\par
+- \b New Activity Synced / New Run Synced\b0 : Fires when a new workout or run syncs to Garmin Connect.\par
+- \b Daily Step Goal Reached / Weekly Running Goal Reached\b0 : Fires once per day/week on goal completion.\par
+- \b Body Battery Low / Body Battery Recovered\b0 : Fires on Body Battery threshold crossing (+10 recovery hysteresis).\par
+- \b HRV Status Changed\b0 : Fires when HRV status transitions (e.g. BALANCED to UNBALANCED).\par
+\par
+\b Key Driver Variables\b0\par
+BEDTIME_START, BEDTIME_START_12H, BEDTIME_END, BEDTIME_END_12H, WIND_DOWN_TIME, WIND_DOWN_TIME_12H, IS_BEDTIME_WINDOW, SLEEP_NEED_MINUTES, SLEEP_SCORE, SLEEP_QUALIFIER, SLEEP_DURATION_MINUTES, SLEEP_ALIGNMENT_STATUS, BODY_BATTERY, BODY_BATTERY_HIGH, BODY_BATTERY_LOW, RESTING_HEART_RATE, AVERAGE_STRESS, HRV_STATUS, HRV_LAST_NIGHT_AVG, HRV_WEEKLY_AVG, STEPS_TODAY, DAILY_STEP_GOAL, STEP_GOAL_MET, LAST_ACTIVITY_NAME, LAST_ACTIVITY_TYPE, LAST_ACTIVITY_DISTANCE, LAST_ACTIVITY_DURATION_MINS, LAST_ACTIVITY_AVG_HR, WEEKLY_RUN_DISTANCE, WEEKLY_RUN_COUNT, WEEKLY_RUN_GOAL_MET, API_KEY_VALID, ONLINE, AUTH_STATUS.\par
+}

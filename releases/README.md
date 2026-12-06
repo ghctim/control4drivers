@@ -4,6 +4,10 @@ Download ready-to-install `.c4z` drivers below, or view full version history on 
 
 ## Latest Builds
 
+- **Garmin Connect Personal API Driver (v1.0.0 / Build 100):**
+  - Latest `.c4z`: [garmin_connect.c4z](garmin_connect.c4z)
+  - v1.0.0 archive: [garmin_connect/v1.0.0/garmin_connect.c4z](garmin_connect/v1.0.0/garmin_connect.c4z) ([Release Notes](garmin_connect/v1.0.0/RELEASE_NOTES.md))
+
 - **Holiday Lights Experience Button (v1.2.2 / Build 106):**
   - Latest `.c4z`: [holiday_lights_button.c4z](holiday_lights_button.c4z)
   - v1.2.2 archive: [holiday_lights_button/v1.2.2/holiday_lights_button.c4z](holiday_lights_button/v1.2.2/holiday_lights_button.c4z) ([Release Notes](holiday_lights_button/v1.2.2/RELEASE_NOTES.md))

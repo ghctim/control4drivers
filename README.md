@@ -18,6 +18,7 @@ All drivers in this repository are provided free of charge for Control4 homeowne
 | Driver | Proxy | Latest Version | Direct Download | Source & Docs |
 | --- | --- | --- | --- | --- |
 | **Holiday Lights Experience Button** | `uibutton` | `v1.2.2` (Build 106) | [holiday_lights_button.c4z](releases/holiday_lights_button.c4z) | [holiday_lights_button/](holiday_lights_button/) |
+| **Garmin Connect Personal API** | Headless (`garmin_connect`) | `v1.0.0` (Build 100) | [garmin_connect.c4z](releases/garmin_connect.c4z) | [garmin_connect/](garmin_connect/) |
 
 ---
 
@@ -39,6 +40,18 @@ See full setup instructions in [holiday_lights_button/README.md](holiday_lights_
 
 ---
 
+## Featured: Garmin Connect Personal API Driver
+
+A headless Control4 driver that connects directly to the official Garmin Connect Personal API (`personal.connectapi.garmin.com`) with no cloud relay required. Add one instance per household member to automate your home around Garmin Sleep Coach bedtime recommendations, Body Battery, sleep score, HRV, step goals, and workouts.
+
+- **Dynamic Bedtime & Wind-Down Triggers:** Reads Garmin's native Sleep Coach bedtime window (`recommendedBedtimeStartMins` / `recommendedBedtimeEndMins`) and fires `Wind-Down Time Reached`, `Recommended Bedtime Started`, and `Recommended Bedtime Window Ended`.
+- **API Key Expiration Monitoring:** Fires `API Key Expired` when your Garmin Personal API Key expires (HTTP 401/403) so Control4 can push-notify you to rotate it, plus `Connection Restored` once updated.
+- **Workouts, Goals & Readiness:** 13 programming events (`New Activity Synced`, `New Run Synced`, `Morning Sleep Synced`, `Daily Step Goal Reached`, `Weekly Running Goal Reached`, `Body Battery Low/Recovered`, `HRV Status Changed`) and 34 driver variables for Composer conditionals and keypad LEDs.
+
+See full setup instructions in [garmin_connect/README.md](garmin_connect/README.md).
+
+---
+
 ## Quick Installation
 
 1. Download the `.c4z` driver file from the [`releases/`](releases/) folder or from the [GitHub Releases](https://github.com/ghctim/control4drivers/releases) page.
@@ -54,9 +67,11 @@ See full setup instructions in [holiday_lights_button/README.md](holiday_lights_
 control4drivers/
 ├── .github/FUNDING.yml              # GitHub Sponsor / Tip link
 ├── releases/                        # Ready-to-install .c4z driver releases & release notes
+│   ├── garmin_connect.c4z           # Latest Garmin Connect driver
 │   ├── holiday_lights_button.c4z    # Latest Holiday Lights driver
 │   └── holiday_lights_button/v1.0.0/
-└── holiday_lights_button/           # Driver source, icons, screenshots, tests & build scripts
+├── garmin_connect/                  # Garmin Connect driver source, icons, tests & build scripts
+└── holiday_lights_button/           # Holiday Lights driver source, icons, screenshots, tests & build scripts
 ```
 
 ---

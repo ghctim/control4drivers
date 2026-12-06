@@ -1,0 +1,333 @@
+<?xml version="1.0" encoding="utf-8"?>
+<devicedata>
+  <name>Garmin Connect</name>
+  <model>Garmin Connect Personal API</model>
+  <creator>Greenfield Solutions</creator>
+  <manufacturer>Greenfield Solutions</manufacturer>
+  <copyright>Copyright 2026 Greenfield Solutions. Free Control4 Driver. All rights reserved.</copyright>
+  <created>12/06/2026 05:45</created>
+  <modified>12/06/2026 05:45</modified>
+  <version>100</version>
+  <minimum_os_version>3.3.0</minimum_os_version>
+  <small image_source="c4z">icons/device_sm.png</small>
+  <large image_source="c4z">icons/device_lg.png</large>
+  <control>lua_gen</control>
+  <controlmethod>ip</controlmethod>
+  <driver>DriverWorks</driver>
+  <combo>True</combo>
+  <OnlineCategory>others</OnlineCategory>
+  <composer_categories>
+    <category>Comfort</category>
+    <category>Other</category>
+  </composer_categories>
+  <proxies qty="1">
+    <proxy proxybindingid="5001">garmin_connect</proxy>
+  </proxies>
+  <connections />
+  <capabilities />
+  <conditionals />
+  <events>
+    <event>
+      <id>1</id>
+      <name>API Key Expired</name>
+      <description>Fires when Garmin rejects the Personal API Key (HTTP 401/403) so you can trigger a reminder to generate a new key.</description>
+    </event>
+    <event>
+      <id>2</id>
+      <name>Connection Restored</name>
+      <description>Fires when Garmin Connect authentication and polling succeed after an error or expired key state.</description>
+    </event>
+    <event>
+      <id>3</id>
+      <name>Wind-Down Time Reached</name>
+      <description>Fires once per day at the configured lead time before Garmin's recommended bedtime start.</description>
+    </event>
+    <event>
+      <id>4</id>
+      <name>Recommended Bedtime Started</name>
+      <description>Fires once per day when Garmin's recommended bedtime window opens.</description>
+    </event>
+    <event>
+      <id>5</id>
+      <name>Recommended Bedtime Window Ended</name>
+      <description>Fires once per day when Garmin's recommended bedtime window closes.</description>
+    </event>
+    <event>
+      <id>6</id>
+      <name>Morning Sleep Synced</name>
+      <description>Fires once per day when today's confirmed sleep data finishes syncing to Garmin Connect.</description>
+    </event>
+    <event>
+      <id>7</id>
+      <name>New Activity Synced</name>
+      <description>Fires whenever a new activity (any sport) syncs to Garmin Connect.</description>
+    </event>
+    <event>
+      <id>8</id>
+      <name>New Run Synced</name>
+      <description>Fires whenever a new running activity syncs to Garmin Connect.</description>
+    </event>
+    <event>
+      <id>9</id>
+      <name>Daily Step Goal Reached</name>
+      <description>Fires once per day when today's step count meets or exceeds Garmin's daily step goal.</description>
+    </event>
+    <event>
+      <id>10</id>
+      <name>Weekly Running Goal Reached</name>
+      <description>Fires once per week when your weekly running distance meets or exceeds the configured Weekly Running Goal.</description>
+    </event>
+    <event>
+      <id>11</id>
+      <name>Body Battery Low</name>
+      <description>Fires when Body Battery drops to or below the configured Body Battery Low Threshold.</description>
+    </event>
+    <event>
+      <id>12</id>
+      <name>Body Battery Recovered</name>
+      <description>Fires when Body Battery rises back above the low threshold (with +10 hysteresis) after being low.</description>
+    </event>
+    <event>
+      <id>13</id>
+      <name>HRV Status Changed</name>
+      <description>Fires when Garmin's HRV status changes (e.g. BALANCED, UNBALANCED, LOW, POOR).</description>
+    </event>
+  </events>
+  <config>
+    <power_management_method>AlwaysOn</power_management_method>
+    <power_command_delay>0</power_command_delay>
+    <power_delay>0</power_delay>
+    <power_command_needed>False</power_command_needed>
+    <script file="driver.lua" />
+    <documentation file="www/documentation.rtf" />
+    <actions>
+      <action>
+        <name>Poll Garmin Now</name>
+        <command>POLL_NOW</command>
+      </action>
+      <action>
+        <name>Refresh Auth Token</name>
+        <command>REFRESH_TOKEN</command>
+      </action>
+      <action>
+        <name>Reset Daily Trigger Flags</name>
+        <command>RESET_DAILY_TRIGGERS</command>
+      </action>
+    </actions>
+    <commands>
+      <command>
+        <name>Poll Now</name>
+        <description>Poll Garmin Connect Personal API immediately</description>
+        <params />
+      </command>
+      <command>
+        <name>Refresh Auth Token</name>
+        <description>Exchange Personal API Key for a fresh Garmin Bearer token</description>
+        <params />
+      </command>
+      <command>
+        <name>Set Wind-Down Lead Time</name>
+        <description>Set Wind-Down Lead Time to PARAM{Minutes} minutes before recommended bedtime</description>
+        <params>
+          <param>
+            <name>Minutes</name>
+            <type>RANGED_INTEGER</type>
+            <minimum>0</minimum>
+            <maximum>180</maximum>
+            <default>30</default>
+          </param>
+        </params>
+      </command>
+      <command>
+        <name>Set Bedtime Triggers</name>
+        <description>Set Bedtime Triggers to PARAM{Mode}</description>
+        <params>
+          <param>
+            <name>Mode</name>
+            <type>LIST</type>
+            <items>
+              <item>Enabled</item>
+              <item>Disabled</item>
+            </items>
+            <default>Enabled</default>
+          </param>
+        </params>
+      </command>
+    </commands>
+    <properties>
+      <property>
+        <name>Driver Version</name>
+        <type>STRING</type>
+        <default>1.0.0 (Build 100)</default>
+        <readonly>true</readonly>
+      </property>
+      <property>
+        <name>Auth Status</name>
+        <type>STRING</type>
+        <default>Not Configured</default>
+        <readonly>true</readonly>
+      </property>
+      <property>
+        <name>Last Sync</name>
+        <type>STRING</type>
+        <default>Never</default>
+        <readonly>true</readonly>
+      </property>
+      <property>
+        <name>Garmin Account Settings</name>
+        <type>LABEL</type>
+        <default>Garmin Connect Personal API</default>
+      </property>
+      <property>
+        <name>Personal API Key (PAT)</name>
+        <type>STRING</type>
+        <password>true</password>
+        <default></default>
+        <readonly>false</readonly>
+        <tooltip>Generate your Personal API Key at https://connect.garmin.com/app/settings/personalApiToken</tooltip>
+      </property>
+      <property>
+        <name>Garmin Region</name>
+        <type>LIST</type>
+        <items>
+          <item>Global (garmin.com)</item>
+          <item>China (garmin.cn)</item>
+        </items>
+        <default>Global (garmin.com)</default>
+        <readonly>false</readonly>
+      </property>
+      <property>
+        <name>Poll Interval (Minutes)</name>
+        <type>RANGED_INTEGER</type>
+        <minimum>5</minimum>
+        <maximum>120</maximum>
+        <default>10</default>
+        <readonly>false</readonly>
+      </property>
+      <property>
+        <name>Automation &amp; Goal Settings</name>
+        <type>LABEL</type>
+        <default>Triggers, Bedtime &amp; Goals</default>
+      </property>
+      <property>
+        <name>Bedtime Triggers Enabled</name>
+        <type>LIST</type>
+        <items>
+          <item>Enabled</item>
+          <item>Disabled</item>
+        </items>
+        <default>Enabled</default>
+        <readonly>false</readonly>
+      </property>
+      <property>
+        <name>Wind-Down Lead Time (Minutes)</name>
+        <type>RANGED_INTEGER</type>
+        <minimum>0</minimum>
+        <maximum>180</maximum>
+        <default>30</default>
+        <readonly>false</readonly>
+      </property>
+      <property>
+        <name>Fallback Wake Time (HH:MM)</name>
+        <type>STRING</type>
+        <default>06:30</default>
+        <readonly>false</readonly>
+        <tooltip>24-hour local wake time (HH:MM) used only if your Garmin watch does not provide recommendedBedtimeStartMins.</tooltip>
+      </property>
+      <property>
+        <name>Body Battery Low Threshold</name>
+        <type>RANGED_INTEGER</type>
+        <minimum>0</minimum>
+        <maximum>100</maximum>
+        <default>25</default>
+        <readonly>false</readonly>
+        <tooltip>Set to 0 to disable Body Battery Low/Recovered events.</tooltip>
+      </property>
+      <property>
+        <name>Distance Units</name>
+        <type>LIST</type>
+        <items>
+          <item>Miles</item>
+          <item>Kilometers</item>
+        </items>
+        <default>Miles</default>
+        <readonly>false</readonly>
+      </property>
+      <property>
+        <name>Week Starts On</name>
+        <type>LIST</type>
+        <items>
+          <item>Monday</item>
+          <item>Sunday</item>
+        </items>
+        <default>Monday</default>
+        <readonly>false</readonly>
+      </property>
+      <property>
+        <name>Weekly Running Goal</name>
+        <type>STRING</type>
+        <default>25</default>
+        <readonly>false</readonly>
+        <tooltip>Target weekly running distance in selected units. Set to 0 to disable goal event.</tooltip>
+      </property>
+      <property>
+        <name>Live Garmin Metrics</name>
+        <type>LABEL</type>
+        <default>Latest Synced Data</default>
+      </property>
+      <property>
+        <name>Recommended Bedtime</name>
+        <type>STRING</type>
+        <default>Waiting for sync...</default>
+        <readonly>true</readonly>
+      </property>
+      <property>
+        <name>Sleep Summary</name>
+        <type>STRING</type>
+        <default>Waiting for sync...</default>
+        <readonly>true</readonly>
+      </property>
+      <property>
+        <name>Body Battery Summary</name>
+        <type>STRING</type>
+        <default>Waiting for sync...</default>
+        <readonly>true</readonly>
+      </property>
+      <property>
+        <name>Steps Summary</name>
+        <type>STRING</type>
+        <default>Waiting for sync...</default>
+        <readonly>true</readonly>
+      </property>
+      <property>
+        <name>Last Activity Summary</name>
+        <type>STRING</type>
+        <default>Waiting for sync...</default>
+        <readonly>true</readonly>
+      </property>
+      <property>
+        <name>Weekly Running Summary</name>
+        <type>STRING</type>
+        <default>Waiting for sync...</default>
+        <readonly>true</readonly>
+      </property>
+      <property>
+        <name>Debug Settings</name>
+        <type>LABEL</type>
+        <default>Diagnostics</default>
+      </property>
+      <property>
+        <name>Debug Mode</name>
+        <type>LIST</type>
+        <items>
+          <item>Off</item>
+          <item>Print</item>
+          <item>Log</item>
+          <item>Print and Log</item>
+        </items>
+        <default>Off</default>
+        <readonly>false</readonly>
+      </property>
+    </properties>
+  </config>
+</devicedata>
