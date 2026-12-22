@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<devicedata>
+  <copyright>Copyright 2026</copyright>
+  <creator>Custom</creator>
+  <manufacturer>Nex</manufacturer>
+  <name>Nex Playground</name>
+  <model>Playground</model>
+  <created>11/25/2026 5:30 PM</created>
+  <modified>11/25/2026 5:30 PM</modified>
+  <version>100</version>
+  <small>www/icons/devices_sm/nex_playground_sm.png</small>
+  <large>www/icons/devices_lg/nex_playground_lg.png</large>
+  <control>lua_gen</control>
+  <controlmethod>ip</controlmethod>
+  <driver>DriverWorks</driver>
+  <search_type>c4:av_source</search_type>
+  <min_os_version>2.9.0</min_os_version>
+  <category>Media Player</category>
+
+  <proxies qty="1">
+    <proxy proxybindingid="5001" primary="True">media_player</proxy>
+  </proxies>
+
+  <connections>
+    <connection>
+      <id>5001</id>
+      <connectionname>Media Player Proxy</connectionname>
+      <facing>6</facing>
+      <type>2</type>
+      <consumer>false</consumer>
+      <audiosource>false</audiosource>
+      <videosource>false</videosource>
+      <linelevel>false</linelevel>
+      <classes>
+        <class>
+          <classname>MEDIA_PLAYER</classname>
+          <autobind>true</autobind>
+        </class>
+      </classes>
+    </connection>
+
+    <connection>
+      <id>2001</id>
+      <connectionname>HDMI Out</connectionname>
+      <facing>1</facing>
+      <type>5</type>
+      <consumer>false</consumer>
+      <audiosource>true</audiosource>
+      <videosource>true</videosource>
+      <linelevel>false</linelevel>
+      <classes>
+        <class>
+          <classname>HDMI</classname>
+        </class>
+      </classes>
+    </connection>
+  </connections>
+
+  <config>
+    <script file="driver.lua" />
+    <properties>
+      <property>
+        <name>Control Mode</name>
+        <type>STRING</type>
+        <readonly>true</readonly>
+        <default>No Control (HDMI Source Only)</default>
+      </property>
+      <property>
+        <name>Debug Mode</name>
+        <type>LIST</type>
+        <readonly>false</readonly>
+        <default>Off</default>
+        <items>
+          <item>Off</item>
+          <item>On</item>
+        </items>
+      </property>
+    </properties>
+  </config>
+</devicedata>

@@ -4,6 +4,10 @@ Download ready-to-install `.c4z` drivers below, or view full version history on 
 
 ## Latest Builds
 
+- **Nex Playground AV Source Driver (v1.0.0 / Build 100):**
+  - Latest `.c4z`: [nex_playground_av_source.c4z](nex_playground_av_source.c4z)
+  - v1.0.0 archive: [nex_playground_av_source/v1.0.0/nex_playground_av_source.c4z](nex_playground_av_source/v1.0.0/nex_playground_av_source.c4z) ([Release Notes](nex_playground_av_source/v1.0.0/RELEASE_NOTES.md))
+
 - **Garmin Connect Personal API Driver (v1.0.0 / Build 100):**
   - Latest `.c4z`: [garmin_connect.c4z](garmin_connect.c4z)
   - v1.0.0 archive: [garmin_connect/v1.0.0/garmin_connect.c4z](garmin_connect/v1.0.0/garmin_connect.c4z) ([Release Notes](garmin_connect/v1.0.0/RELEASE_NOTES.md))

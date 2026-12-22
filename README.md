@@ -19,6 +19,7 @@ All drivers in this repository are provided free of charge for Control4 homeowne
 | --- | --- | --- | --- | --- |
 | **Holiday Lights Experience Button** | `uibutton` | `v1.2.2` (Build 106) | [holiday_lights_button.c4z](releases/holiday_lights_button.c4z) | [holiday_lights_button/](holiday_lights_button/) |
 | **Garmin Connect Personal API** | Headless (`garmin_connect`) | `v1.0.0` (Build 100) | [garmin_connect.c4z](releases/garmin_connect.c4z) | [garmin_connect/](garmin_connect/) |
+| **Nex Playground AV Source** | `media_player` | `v1.0.0` (Build 100) | [nex_playground_av_source.c4z](releases/nex_playground_av_source.c4z) | [nex_playground_av_source/](nex_playground_av_source/) |
 
 ---
 
@@ -52,6 +53,22 @@ See full setup instructions in [garmin_connect/README.md](garmin_connect/README.
 
 ---
 
+## Featured: Nex Playground AV Source Driver
+
+A lightweight, no-control Control4 AV source driver for the **Nex Playground** active play system. Exposes an `HDMI Out` connection for **Watch** routing and includes custom multi-resolution Nex Playground icons (`512×512`, `256×256`, `128×128`, `64×64`).
+
+<p align="center">
+  <img src="nex_playground_av_source/screenshots/icons_preview.png" alt="Nex Playground Control4 Driver Icons" width="640" />
+</p>
+
+- **Clean Watch Routing:** Registers as a `Media Player` (`media_player`) source with `HDMI Out` audio/video output.
+- **No-Control Design:** Control4 handles room power and HDMI input switching while Nex Playground is controlled via its physical remote and motion camera.
+- **Custom Icon Pack:** Displays crisp Nex Playground artwork across Control4 touchscreens, mobile apps, and Composer Pro.
+
+See full setup instructions in [nex_playground_av_source/README.md](nex_playground_av_source/README.md).
+
+---
+
 ## Quick Installation
 
 1. Download the `.c4z` driver file from the [`releases/`](releases/) folder or from the [GitHub Releases](https://github.com/ghctim/control4drivers/releases) page.
@@ -69,9 +86,11 @@ control4drivers/
 ├── releases/                        # Ready-to-install .c4z driver releases & release notes
 │   ├── garmin_connect.c4z           # Latest Garmin Connect driver
 │   ├── holiday_lights_button.c4z    # Latest Holiday Lights driver
+│   ├── nex_playground_av_source.c4z # Latest Nex Playground AV Source driver
 │   └── holiday_lights_button/v1.0.0/
 ├── garmin_connect/                  # Garmin Connect driver source, icons, tests & build scripts
-└── holiday_lights_button/           # Holiday Lights driver source, icons, screenshots, tests & build scripts
+├── holiday_lights_button/           # Holiday Lights driver source, icons, screenshots, tests & build scripts
+└── nex_playground_av_source/        # Nex Playground AV Source driver source, icons & screenshots
 ```
 
 ---
