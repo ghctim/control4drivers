@@ -7,8 +7,8 @@
   <created>12/23/2026 10:30 AM</created>
   <modified>12/23/2026 10:30 AM</modified>
   <version>20261223</version>
-  <small>devices_sm/c4.gif</small>
-  <large>devices_lg/c4.gif</large>
+  <small image_source="c4z">icons/device_sm.png</small>
+  <large image_source="c4z">icons/device_lg.png</large>
   <control>lua_gen</control>
   <controlmethod>ip</controlmethod>
   <driver>DriverWorks</driver>
@@ -28,7 +28,7 @@
       <property>
         <name>Driver Version</name>
         <type>STRING</type>
-        <default>1.1.1 (20261223)</default>
+        <default>1.1.2 (20261223)</default>
         <readonly>true</readonly>
       </property>
       <property>

@@ -8,8 +8,9 @@ Download ready-to-install `.c4z` drivers below, or view full version history on 
   - Latest `.c4z`: [nes_av_source.c4z](nes_av_source.c4z)
   - v1.0.0 archive: [nes_av_source/v1.0.0/nes_av_source.c4z](nes_av_source/v1.0.0/nes_av_source.c4z) ([Release Notes](nes_av_source/v1.0.0/RELEASE_NOTES.md))
 
-- **Pura Away Mode Driver (v1.1.1 / 20261223):**
+- **Pura Away Mode Driver (v1.1.2 / 20261223):**
   - Latest `.c4z`: [pura_away_mode.c4z](pura_away_mode.c4z)
+  - v1.1.2 archive: [pura_away_mode/v1.1.2/pura_away_mode.c4z](pura_away_mode/v1.1.2/pura_away_mode.c4z) ([Release Notes](pura_away_mode/v1.1.2/RELEASE_NOTES.md))
   - v1.1.1 archive: [pura_away_mode/v1.1.1/pura_away_mode.c4z](pura_away_mode/v1.1.1/pura_away_mode.c4z) ([Release Notes](pura_away_mode/v1.1.1/RELEASE_NOTES.md))
   - v1.1.0 archive: [pura_away_mode/v1.1.0/pura_away_mode.c4z](pura_away_mode/v1.1.0/pura_away_mode.c4z) ([Release Notes](pura_away_mode/v1.1.0/RELEASE_NOTES.md))
   - v1.0.0 archive: [pura_away_mode/v1.0.0/pura_away_mode.c4z](pura_away_mode/v1.0.0/pura_away_mode.c4z) ([Release Notes](pura_away_mode/v1.0.0/RELEASE_NOTES.md))

@@ -5,7 +5,7 @@
 local PuraClient = require("pura_client")
 local CognitoSRP = require("cognito_srp")
 
-local DRIVER_VERSION = "1.1.1 (20261223)"
+local DRIVER_VERSION = "1.1.2 (20261223)"
 local VAR_AWAY_ACTIVE = "AWAY_MODE_ACTIVE"
 local VAR_DEVICE_COUNT = "DEVICE_COUNT"
 local VAR_LAST_STATUS = "LAST_STATUS"

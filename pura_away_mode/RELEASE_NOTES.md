@@ -1,5 +1,16 @@
 # Release Notes
 
+## v1.1.2 — Pura P Composer Device Icon (2026-12-23)
+
+### Highlights
+- Added custom Pura-styled **P** Composer Pro device icons (`www/icons/device_sm.png` 16×16 and `www/icons/device_lg.png` 32×32) referenced via `image_source="c4z"` in `driver.xml`.
+
+### Dealer / Upgrade Notes
+- **Driver Package:** `pura_away_mode.c4z`
+- **Version:** `20261223` (`v1.1.2`)
+
+---
+
 ## v1.1.1 — Fix Authorization Bearer Header & 401 Retry (2026-12-23)
 
 ### Fixes
