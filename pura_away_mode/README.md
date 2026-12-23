@@ -18,7 +18,7 @@ Based on the unofficial Pura Cloud API documented in [natekspencer/ha-pura](http
 ## Features
 
 - **No UX / No Proxy** — pure utility driver with Composer Properties, Actions, Commands, Variables, and Events.
-- **Direct AWS Cognito Login** — uses `USER_PASSWORD_AUTH` (plain HTTPS POST, no SRP library or external helper needed) and persists/refreshes tokens automatically with `REFRESH_TOKEN_AUTH`.
+- **Direct AWS Cognito SRP Login** — pure-Lua `USER_SRP_AUTH` (zero C libraries or external helpers needed; matches `pypura`/`pycognito`) with automatic `REFRESH_TOKEN_AUTH` renewal and token persistence.
 - **Automatic Home Device Discovery** — fetches all home diffusers (`wall`, `plus`, `mini`, `luxe`) and excludes `car` diffusers.
 - **Target All or Specific Diffusers** — leave `Target Devices` blank for all home diffusers, or specify comma-separated names/device IDs.
 - **Geofence Fallback** — uses each diffuser's stored `deviceLocation` when enabling Away Mode, with optional fallback Latitude, Longitude, and Radius properties.

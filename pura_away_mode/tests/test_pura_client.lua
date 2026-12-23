@@ -161,6 +161,35 @@ do
   assert_eq(all2, false, "all_enabled false for partial")
 end
 
+-- 8. SRP request builders & pure-Lua CognitoSRP math
+do
+  local srp = require("cognito_srp")
+  local url, headers, body = PuraClient.build_srp_init_request("  user@example.com  ", "DEADbeef")
+  assert_eq(url, PuraClient.COGNITO_URL, "srp init URL")
+  assert_eq(headers["X-Amz-Target"], "AWSCognitoIdentityProviderService.InitiateAuth", "srp init target")
+  assert_eq(body.AuthFlow, "USER_SRP_AUTH", "srp init auth flow")
+  assert_eq(body.AuthParameters.USERNAME, "user@example.com", "srp init trimmed email")
+  assert_eq(body.AuthParameters.SRP_A, "deadbeef", "srp init lowercase SRP_A")
+
+  local params, perr = PuraClient.parse_srp_init_response({
+    ChallengeName = "PASSWORD_VERIFIER",
+    ChallengeParameters = { USER_ID_FOR_SRP = "uid-1", SALT = "ab", SRP_B = "cd", SECRET_BLOCK = "ZWY=" },
+  }, 200)
+  assert_eq(perr, nil, "srp init parse no error")
+  assert_eq(params.USER_ID_FOR_SRP, "uid-1", "srp init USER_ID_FOR_SRP")
+
+  local _, ch_headers, ch_body = PuraClient.build_srp_challenge_request({ USERNAME = "uid-1" })
+  assert_eq(ch_headers["X-Amz-Target"], "AWSCognitoIdentityProviderService.RespondToAuthChallenge", "srp challenge target")
+  assert_eq(ch_body.ChallengeName, "PASSWORD_VERIFIER", "srp challenge name")
+
+  assert_eq(srp.sha256_hex("abc"), "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad", "sha256 vector")
+  assert_eq(srp.base64_decode(srp.base64_encode("hello world!")), "hello world!", "base64 roundtrip")
+  assert_eq(srp.pad_hex("f"), "0f", "pad_hex odd")
+  assert_eq(srp.pad_hex("80"), "0080", "pad_hex high bit")
+  assert_eq(srp.pad_hex("7f"), "7f", "pad_hex normal")
+  assert_eq(srp.format_cognito_timestamp(1767353400):find(" 02 ") == nil, true, "timestamp strips leading zero on day")
+end
+
 print(string.format("Tests finished: %d passed, %d failed", passed, failed))
 if failed > 0 then
   os.exit(1)

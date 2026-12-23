@@ -1,5 +1,20 @@
 # Release Notes
 
+## v1.1.0 — Pure-Lua AWS Cognito SRP Auth (2026-12-23)
+
+### Highlights
+- Switched login from `USER_PASSWORD_AUTH` to pure-Lua AWS Cognito **`USER_SRP_AUTH`** (`cognito_srp.lua`) — zero C extensions or external dependencies, matching `pypura` / `pycognito` bit-for-bit.
+- Includes pure-Lua SHA-256, HMAC-SHA256, HKDF-SHA256 (`Caldera Derived Key`), Base64, and base-`2^24` BigInt math with Knuth-style modular reduction.
+- Keeps `REFRESH_TOKEN_AUTH` token persistence and automatic 401 refresh/retry so subsequent requests skip SRP completely.
+
+### Dealer / Upgrade Notes
+- **Minimum Control4 OS:** 3.0.0
+- **Driver Package:** `pura_away_mode.c4z`
+- **Version:** `20261223` (`v1.1.0`)
+- No property changes required — click **Actions → Test Login** after upgrading.
+
+---
+
 ## v1.0.0 — Initial Release (2026-12-23)
 
 ### Highlights

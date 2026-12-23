@@ -4,8 +4,10 @@
 local M = {}
 
 M.COGNITO_URL = "https://cognito-idp.us-east-1.amazonaws.com/"
+M.COGNITO_USER_POOL_ID = "us-east-1_LaB718hYv"
 M.COGNITO_CLIENT_ID = "4iekubat0jb5iljfbaalsiqf9j"
 M.COGNITO_TARGET = "AWSCognitoIdentityProviderService.InitiateAuth"
+M.COGNITO_CHALLENGE_TARGET = "AWSCognitoIdentityProviderService.RespondToAuthChallenge"
 M.PURA_BASE_URL = "https://trypura.io/mobile/api/"
 M.DEFAULT_RADIUS = 150
 
@@ -15,6 +17,56 @@ function M.trim(s)
     return ""
   end
   return (s:gsub("^%s+", ""):gsub("%s+$", ""))
+end
+
+-- Build Cognito USER_SRP_AUTH InitiateAuth request parts.
+function M.build_srp_init_request(email, srp_a_hex)
+  local body = {
+    AuthFlow = "USER_SRP_AUTH",
+    ClientId = M.COGNITO_CLIENT_ID,
+    AuthParameters = {
+      USERNAME = M.trim(email),
+      SRP_A = tostring(srp_a_hex or ""):lower(),
+    },
+  }
+  local headers = {
+    ["Content-Type"] = "application/x-amz-json-1.1",
+    ["X-Amz-Target"] = M.COGNITO_TARGET,
+  }
+  return M.COGNITO_URL, headers, body
+end
+
+-- Parse Cognito USER_SRP_AUTH InitiateAuth response.
+-- Returns challenge_parameters table or nil, err.
+function M.parse_srp_init_response(data, response_code)
+  if type(data) ~= "table" then
+    return nil, "Invalid SRP init response (HTTP " .. tostring(response_code) .. ")"
+  end
+  if response_code ~= 200 then
+    local err_msg = data.message or data.__type or ("HTTP " .. tostring(response_code))
+    return nil, err_msg
+  end
+  if data.ChallengeName ~= "PASSWORD_VERIFIER" then
+    return nil, "Unsupported Cognito challenge: " .. tostring(data.ChallengeName)
+  end
+  if type(data.ChallengeParameters) ~= "table" then
+    return nil, "Missing ChallengeParameters in SRP init response"
+  end
+  return data.ChallengeParameters, nil
+end
+
+-- Build Cognito RespondToAuthChallenge request parts for PASSWORD_VERIFIER.
+function M.build_srp_challenge_request(challenge_responses)
+  local body = {
+    ChallengeName = "PASSWORD_VERIFIER",
+    ClientId = M.COGNITO_CLIENT_ID,
+    ChallengeResponses = challenge_responses,
+  }
+  local headers = {
+    ["Content-Type"] = "application/x-amz-json-1.1",
+    ["X-Amz-Target"] = M.COGNITO_CHALLENGE_TARGET,
+  }
+  return M.COGNITO_URL, headers, body
 end
 
 -- Build Cognito USER_PASSWORD_AUTH request parts.

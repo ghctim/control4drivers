@@ -3,8 +3,9 @@
 -- Based on the API documented by https://github.com/natekspencer/ha-pura & pypura.
 
 local PuraClient = require("pura_client")
+local CognitoSRP = require("cognito_srp")
 
-local DRIVER_VERSION = "1.0.0 (20261223)"
+local DRIVER_VERSION = "1.1.0 (20261223)"
 local VAR_AWAY_ACTIVE = "AWAY_MODE_ACTIVE"
 local VAR_DEVICE_COUNT = "DEVICE_COUNT"
 local VAR_LAST_STATUS = "LAST_STATUS"
@@ -228,20 +229,56 @@ ensure_password_login = function()
     return
   end
 
-  dbg("Logging in to Cognito with USER_PASSWORD_AUTH...")
-  local url, headers, body = PuraClient.build_login_request(email, password)
-  queue_post(url, headers, body, function(code, raw, err)
+  dbg("Starting Cognito USER_SRP_AUTH login...")
+  local ok_sess, session = pcall(
+    CognitoSRP.new_session,
+    email,
+    password,
+    PuraClient.COGNITO_USER_POOL_ID,
+    PuraClient.COGNITO_CLIENT_ID
+  )
+  if not ok_sess then
+    finish_auth(false, "SRP init failed: " .. tostring(session))
+    return
+  end
+
+  local init_url, init_headers, init_body = PuraClient.build_srp_init_request(email, session.large_a_hex)
+  queue_post(init_url, init_headers, init_body, function(code, raw, err)
     if err then
-      finish_auth(false, "Cognito request failed: " .. tostring(err))
+      finish_auth(false, "Cognito SRP init failed: " .. tostring(err))
       return
     end
-    local tokens, perr = PuraClient.parse_auth_response(json_decode(raw), code)
-    if tokens then
-      save_tokens(tokens)
-      finish_auth(true, nil)
-    else
-      finish_auth(false, perr or "Login failed")
+    local params, perr = PuraClient.parse_srp_init_response(json_decode(raw), code)
+    if not params then
+      finish_auth(false, perr or "SRP challenge failed")
+      return
     end
+
+    dbg("Computing PASSWORD_VERIFIER challenge response...")
+    local ok_ch, responses, cerr = pcall(CognitoSRP.process_challenge, session, params)
+    if not ok_ch then
+      finish_auth(false, "SRP challenge math failed: " .. tostring(responses))
+      return
+    end
+    if not responses then
+      finish_auth(false, cerr or "SRP challenge failed")
+      return
+    end
+
+    local ch_url, ch_headers, ch_body = PuraClient.build_srp_challenge_request(responses)
+    queue_post(ch_url, ch_headers, ch_body, function(ccode, craw, ch_err)
+      if ch_err then
+        finish_auth(false, "Cognito SRP verify failed: " .. tostring(ch_err))
+        return
+      end
+      local tokens, terr = PuraClient.parse_auth_response(json_decode(craw), ccode)
+      if tokens then
+        save_tokens(tokens)
+        finish_auth(true, nil)
+      else
+        finish_auth(false, terr or "Login failed")
+      end
+    end)
   end)
 end
 

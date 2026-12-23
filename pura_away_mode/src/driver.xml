@@ -28,7 +28,7 @@
       <property>
         <name>Driver Version</name>
         <type>STRING</type>
-        <default>1.0.0 (20261223)</default>
+        <default>1.1.0 (20261223)</default>
         <readonly>true</readonly>
       </property>
       <property>

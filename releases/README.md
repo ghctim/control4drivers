@@ -4,8 +4,9 @@ Download ready-to-install `.c4z` drivers below, or view full version history on 
 
 ## Latest Builds
 
-- **Pura Away Mode Driver (v1.0.0 / 20261223):**
+- **Pura Away Mode Driver (v1.1.0 / 20261223):**
   - Latest `.c4z`: [pura_away_mode.c4z](pura_away_mode.c4z)
+  - v1.1.0 archive: [pura_away_mode/v1.1.0/pura_away_mode.c4z](pura_away_mode/v1.1.0/pura_away_mode.c4z) ([Release Notes](pura_away_mode/v1.1.0/RELEASE_NOTES.md))
   - v1.0.0 archive: [pura_away_mode/v1.0.0/pura_away_mode.c4z](pura_away_mode/v1.0.0/pura_away_mode.c4z) ([Release Notes](pura_away_mode/v1.0.0/RELEASE_NOTES.md))
 
 - **Nex Playground AV Source Driver (v1.0.0 / Build 100):**

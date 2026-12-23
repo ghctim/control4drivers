@@ -20,7 +20,7 @@ All drivers in this repository are provided free of charge for Control4 homeowne
 | **Holiday Lights Experience Button** | `uibutton` | `v1.2.2` (Build 106) | [holiday_lights_button.c4z](releases/holiday_lights_button.c4z) | [holiday_lights_button/](holiday_lights_button/) |
 | **Garmin Connect Personal API** | Headless (`garmin_connect`) | `v1.0.0` (Build 100) | [garmin_connect.c4z](releases/garmin_connect.c4z) | [garmin_connect/](garmin_connect/) |
 | **Nex Playground AV Source** | `media_player` | `v1.0.0` (Build 100) | [nex_playground_av_source.c4z](releases/nex_playground_av_source.c4z) | [nex_playground_av_source/](nex_playground_av_source/) |
-| **Pura Away Mode** | Headless (`pura_away_mode`) | `v1.0.0` (20261223) | [pura_away_mode.c4z](releases/pura_away_mode.c4z) | [pura_away_mode/](pura_away_mode/) |
+| **Pura Away Mode** | Headless (`pura_away_mode`) | `v1.1.0` (20261223) | [pura_away_mode.c4z](releases/pura_away_mode.c4z) | [pura_away_mode/](pura_away_mode/) |
 
 ---
 
@@ -74,7 +74,7 @@ See full setup instructions in [nex_playground_av_source/README.md](nex_playgrou
 
 A lightweight, no-UX Control4 driver that puts your home **Pura** smart fragrance diffusers in and out of **Away Mode** so you can tie them directly into Control4 **Vacation Mode** (or Away / Security) programming.
 
-- **Direct AWS Cognito Auth:** Uses `USER_PASSWORD_AUTH` with automatic `REFRESH_TOKEN_AUTH` renewal and token persistence across controller reboots.
+- **Direct AWS Cognito SRP Auth:** Pure-Lua `USER_SRP_AUTH` (zero C libraries required) with automatic `REFRESH_TOKEN_AUTH` renewal and token persistence across controller reboots.
 - **Home Diffuser Discovery:** Automatically finds home diffusers (`wall`, `plus`, `mini`, `luxe`) and excludes `car` diffusers.
 - **Flexible Targeting:** Control all home diffusers at once or specify comma-separated names/device IDs.
 - **Geofence Fallback:** Uses each device's stored `deviceLocation` when enabling Away Mode, with optional fallback coordinates/radius.
