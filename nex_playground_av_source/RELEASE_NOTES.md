@@ -1,4 +1,4 @@
-# v1.0.0 (Build 100) — Nex Playground AV Source Driver for Control4
+# v1.0.1 (Build 101) — Nex Playground AV Source Driver for Control4
 
 *Free Control4 Driver by **Greenfield Solutions** (Control4 OS 2.9.0+ / OS 3 / OS 4).*
 
@@ -8,12 +8,10 @@ Add the **Nex Playground** active play system to your Control4 **Watch** menu wi
   <img src="https://raw.githubusercontent.com/ghctim/control4drivers/main/nex_playground_av_source/screenshots/icons_preview.png" alt="Nex Playground Control4 Driver Icons" width="760" />
 </p>
 
-## What's New in v1.0.0 (Build 100)
+## What's Fixed in v1.0.1 (Build 101)
 
-- **HDMI AV Source for Watch Routing:** Exposes a `Media Player` proxy (`5001`) and an `HDMI Out` audio/video source connection (`2001`) so homeowners can switch TVs, AVRs, and video matrices straight to Nex Playground from Control4 **Watch**.
-- **No-Control Architecture:** Designed specifically for Nex Playground's physical remote and motion-tracking camera workflow — Control4 handles room power and HDMI input switching cleanly while proxy transport commands are safely ignored.
-- **Custom Nex Playground Icon Pack:** Includes `512×512`, `256×256` (`nex_playground_lg.png`), `128×128`, and `64×64` (`nex_playground_sm.png`) icons for Composer Pro and Control4 Navigators.
-- **Lightweight & Self-Contained:** Zero external dependencies, with a read-only `Control Mode` property and optional `Debug Mode` (`Off` / `On`).
+- **Default Device Name:** Added `name="Nex Playground"` to the `media_player` proxy in `driver.xml` so the driver adds to Composer Pro as **Nex Playground** instead of **Media Player**.
+- **Composer Pro Icons:** Added `image_source="c4z"` with `icons/device_sm.png` (16×16) and `icons/device_lg.png` (32×32) on both `<small>`/`<large>` and the `<proxy>` element so the Nex Playground icon displays properly in Composer Pro instead of the generic Media Player icon.
 
 ## Quick Installation
 

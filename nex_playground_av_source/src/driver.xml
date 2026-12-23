@@ -6,10 +6,10 @@
   <name>Nex Playground</name>
   <model>Playground</model>
   <created>11/25/2026 5:30 PM</created>
-  <modified>11/25/2026 5:30 PM</modified>
-  <version>100</version>
-  <small>www/icons/devices_sm/nex_playground_sm.png</small>
-  <large>www/icons/devices_lg/nex_playground_lg.png</large>
+  <modified>12/23/2026 12:40 PM</modified>
+  <version>101</version>
+  <small image_source="c4z">icons/device_sm.png</small>
+  <large image_source="c4z">icons/device_lg.png</large>
   <control>lua_gen</control>
   <controlmethod>ip</controlmethod>
   <driver>DriverWorks</driver>
@@ -18,7 +18,7 @@
   <category>Media Player</category>
 
   <proxies qty="1">
-    <proxy proxybindingid="5001" primary="True">media_player</proxy>
+    <proxy proxybindingid="5001" name="Nex Playground" primary="True" image_source="c4z" small_image="icons/device_sm.png" large_image="icons/device_lg.png">media_player</proxy>
   </proxies>
 
   <connections>
