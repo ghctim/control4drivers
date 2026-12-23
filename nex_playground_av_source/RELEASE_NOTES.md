@@ -1,4 +1,4 @@
-# v1.0.1 (Build 101) — Nex Playground AV Source Driver for Control4
+# v1.0.2 (Build 102) — Nex Playground AV Source Driver for Control4
 
 *Free Control4 Driver by **Greenfield Solutions** (Control4 OS 2.9.0+ / OS 3 / OS 4).*
 
@@ -8,10 +8,11 @@ Add the **Nex Playground** active play system to your Control4 **Watch** menu wi
   <img src="https://raw.githubusercontent.com/ghctim/control4drivers/main/nex_playground_av_source/screenshots/icons_preview.png" alt="Nex Playground Control4 Driver Icons" width="760" />
 </p>
 
-## What's Fixed in v1.0.1 (Build 101)
+## What's Fixed in v1.0.2 (Build 102)
 
-- **Default Device Name:** Added `name="Nex Playground"` to the `media_player` proxy in `driver.xml` so the driver adds to Composer Pro as **Nex Playground** instead of **Media Player**.
-- **Composer Pro Icons:** Added `image_source="c4z"` with `icons/device_sm.png` (16×16) and `icons/device_lg.png` (32×32) on both `<small>`/`<large>` and the `<proxy>` element so the Nex Playground icon displays properly in Composer Pro instead of the generic Media Player icon.
+- **Watch / Navigator Icons:** Added `<capabilities><navigator_display_option proxybindingid="5001"><display_icons>` with `controller://driver/nex_playground_av_source/icons/` URLs and crisp `70×70`, `90×90`, `300×300`, and `512×512` PNGs so custom Nex Playground artwork loads in Control4 Watch menus and Navigators (OS 3 / OS 4).
+- **Schema Consistency:** Standardized `<min_os_version>` to `<minimum_os_version>`.
+- *(From v1.0.1)* Default proxy name set to `Nex Playground` and Composer Pro `16×16` / `32×32` icons configured with `image_source="c4z"`.
 
 ## Quick Installation
 

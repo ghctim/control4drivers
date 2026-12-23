@@ -6,16 +6,26 @@
   <name>Nex Playground</name>
   <model>Playground</model>
   <created>11/25/2026 5:30 PM</created>
-  <modified>12/23/2026 12:40 PM</modified>
-  <version>101</version>
+  <modified>12/23/2026 2:47 PM</modified>
+  <version>102</version>
   <small image_source="c4z">icons/device_sm.png</small>
   <large image_source="c4z">icons/device_lg.png</large>
   <control>lua_gen</control>
   <controlmethod>ip</controlmethod>
   <driver>DriverWorks</driver>
   <search_type>c4:av_source</search_type>
-  <min_os_version>2.9.0</min_os_version>
+  <minimum_os_version>2.9.0</minimum_os_version>
   <category>Media Player</category>
+  <capabilities>
+    <navigator_display_option proxybindingid="5001">
+      <display_icons>
+        <Icon width="70" height="70">controller://driver/nex_playground_av_source/icons/default_70.png</Icon>
+        <Icon width="90" height="90">controller://driver/nex_playground_av_source/icons/default_90.png</Icon>
+        <Icon width="300" height="300">controller://driver/nex_playground_av_source/icons/default_300.png</Icon>
+        <Icon width="512" height="512">controller://driver/nex_playground_av_source/icons/default_512.png</Icon>
+      </display_icons>
+    </navigator_display_option>
+  </capabilities>
 
   <proxies qty="1">
     <proxy proxybindingid="5001" name="Nex Playground" primary="True" image_source="c4z" small_image="icons/device_sm.png" large_image="icons/device_lg.png">media_player</proxy>

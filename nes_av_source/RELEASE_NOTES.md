@@ -1,4 +1,4 @@
-# v1.0.0 (Build 100) — Nintendo Entertainment System (NES) AV Source Driver for Control4
+# v1.0.1 (Build 101) — Nintendo Entertainment System (NES) AV Source Driver for Control4
 
 *Free Control4 Driver by **Greenfield Solutions** (Control4 OS 2.9.0+ / OS 3 / OS 4).*
 
@@ -8,12 +8,10 @@ Add your classic **Nintendo Entertainment System (NES)** to your Control4 **Watc
   <img src="https://raw.githubusercontent.com/ghctim/control4drivers/main/nes_av_source/screenshots/icons_preview.png" alt="NES Control4 Driver Icons" width="760" />
 </p>
 
-## What's New in v1.0.0 (Build 100)
+## What's Fixed in v1.0.1 (Build 101)
 
-- **Clean Watch Routing (Named `NES`):** Exposes a `Media Player` proxy (`5001`) with `name="NES"` so it adds to Composer Pro and Control4 Navigators cleanly as **NES**.
-- **HDMI + Classic RCA Outputs:** Includes `HDMI Out` (`2001`) for upscalers/adapters/NES Classic plus `Composite Video Out` (`2002`) and `Stereo Audio Out` (`2003`) for original 1985 hardware.
-- **No-Control Architecture:** Safely ignores Control4 proxy transport commands (`ReceivedFromProxy` is a no-op) while Control4 handles room power and input switching.
-- **Custom Retro NES Icon Pack:** Includes crisp `512×512`, `256×256` (`nes_lg.png`), `128×128`, `64×64` (`nes_sm.png`), plus `32×32` (`device_lg.png`) and `16×16` (`device_sm.png`) Composer Pro icons with `image_source="c4z"`.
+- **Watch / Navigator Icons:** Added `<capabilities><navigator_display_option proxybindingid="5001"><display_icons>` with `controller://driver/nes_av_source/icons/` URLs and crisp `70×70`, `90×90`, `300×300`, and `512×512` PNGs so the retro NES controller icon loads in Control4 Watch menus and Navigators (OS 3 / OS 4).
+- **Schema Consistency:** Standardized `<min_os_version>` to `<minimum_os_version>`.
 
 ## Quick Installation
 
