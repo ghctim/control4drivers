@@ -21,7 +21,7 @@ All drivers in this repository are provided free of charge for Control4 homeowne
 | **Garmin Connect Personal API** | Headless (`garmin_connect`) | `v1.0.0` (Build 100) | [garmin_connect.c4z](releases/garmin_connect.c4z) | [garmin_connect/](garmin_connect/) |
 | **Nex Playground AV Source** | `media_player` | `v1.0.1` (Build 101) | [nex_playground_av_source.c4z](releases/nex_playground_av_source.c4z) | [nex_playground_av_source/](nex_playground_av_source/) |
 | **Nintendo Entertainment System (NES) AV Source** | `media_player` | `v1.0.0` (Build 100) | [nes_av_source.c4z](releases/nes_av_source.c4z) | [nes_av_source/](nes_av_source/) |
-| **Pura Away Mode** | Headless (`pura_away_mode`) | `v1.1.0` (20261223) | [pura_away_mode.c4z](releases/pura_away_mode.c4z) | [pura_away_mode/](pura_away_mode/) |
+| **Pura Away Mode** | Headless (`pura_away_mode`) | `v1.1.1` (20261223) | [pura_away_mode.c4z](releases/pura_away_mode.c4z) | [pura_away_mode/](pura_away_mode/) |
 
 ---
 

@@ -188,6 +188,9 @@ do
   assert_eq(srp.pad_hex("80"), "0080", "pad_hex high bit")
   assert_eq(srp.pad_hex("7f"), "7f", "pad_hex normal")
   assert_eq(srp.format_cognito_timestamp(1767353400):find(" 02 ") == nil, true, "timestamp strips leading zero on day")
+
+  local api_headers = PuraClient.build_api_headers("jwt-xyz")
+  assert_eq(api_headers["Authorization"], "Bearer jwt-xyz", "API Authorization header includes Bearer prefix")
 end
 
 print(string.format("Tests finished: %d passed, %d failed", passed, failed))

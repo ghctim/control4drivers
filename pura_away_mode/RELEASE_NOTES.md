@@ -1,5 +1,17 @@
 # Release Notes
 
+## v1.1.1 — Fix Authorization Bearer Header & 401 Retry (2026-12-23)
+
+### Fixes
+- Added required `Bearer ` prefix to the `Authorization` header sent to `trypura.io/mobile/api/` (fixes HTTP 401 on device discovery and Away Mode calls after successful Cognito login).
+- Updated 401 retry detection in `driver.lua` to recognize Control4 libcurl's `Error 22: ... returned error: 401` string.
+
+### Dealer / Upgrade Notes
+- **Driver Package:** `pura_away_mode.c4z`
+- **Version:** `20261223` (`v1.1.1`)
+
+---
+
 ## v1.1.0 — Pure-Lua AWS Cognito SRP Auth (2026-12-23)
 
 ### Highlights

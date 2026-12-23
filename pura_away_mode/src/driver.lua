@@ -5,7 +5,7 @@
 local PuraClient = require("pura_client")
 local CognitoSRP = require("cognito_srp")
 
-local DRIVER_VERSION = "1.1.0 (20261223)"
+local DRIVER_VERSION = "1.1.1 (20261223)"
 local VAR_AWAY_ACTIVE = "AWAY_MODE_ACTIVE"
 local VAR_DEVICE_COUNT = "DEVICE_COUNT"
 local VAR_LAST_STATUS = "LAST_STATUS"
@@ -291,14 +291,15 @@ local function api_request(method, url, body_tbl, callback, retried)
     end
     local headers = PuraClient.build_api_headers(get_token_store().id_token)
     local function handle_response(code, raw, net_err)
-      if net_err then
-        callback(code, nil, net_err)
-        return
-      end
-      if code == 401 and not retried then
+      local is_401 = (code == 401) or (type(net_err) == "string" and net_err:match("returned error:%s*401") ~= nil)
+      if is_401 and not retried then
         dbg("Got 401 from Pura API; clearing ID token and retrying once...")
         get_token_store().expires_at = 0
         api_request(method, url, body_tbl, callback, true)
+        return
+      end
+      if net_err then
+        callback(code, nil, net_err)
         return
       end
       callback(code, raw, nil)

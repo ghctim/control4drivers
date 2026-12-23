@@ -130,7 +130,7 @@ end
 -- Build standard Pura API headers using the Cognito ID token.
 function M.build_api_headers(id_token)
   return {
-    ["Authorization"] = id_token or "",
+    ["Authorization"] = "Bearer " .. (id_token or ""),
     ["Content-Type"] = "application/json",
     ["Accept"] = "application/json",
   }
