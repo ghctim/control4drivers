@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pura Away Mode — Control4 Driver Help</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.5; max-width: 820px; margin: 24px auto; padding: 0 18px; color: #1f2937; }
+    h1, h2 { color: #111827; border-bottom: 1px solid #e5e7eb; padding-bottom: 6px; }
+    code { background: #f3f4f6; padding: 2px 5px; border-radius: 4px; font-size: 0.92em; }
+    table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+    th, td { border: 1px solid #d1d5db; padding: 8px 10px; text-align: left; }
+    th { background: #f9fafb; }
+    .note { background: #eff6ff; border-left: 4px solid #3b82f6; padding: 10px 14px; margin: 14px 0; }
+  </style>
+</head>
+<body>
+  <h1>Pura Away Mode</h1>
+  <p><strong>Version:</strong> 1.0.0 (20261223) &nbsp;|&nbsp; <strong>License:</strong> MIT (Open Source) &nbsp;|&nbsp; <strong>Author:</strong> Greenfield Solutions</p>
+  <p>A lightweight, no-UX Control4 driver that puts your home Pura smart fragrance diffusers in and out of <strong>Away Mode</strong> so you can tie them directly into Control4 <strong>Vacation Mode</strong> (or Away / Security) programming.</p>
+
+  <div class="note">
+    <strong>Important Note:</strong> Pura's API uses <code>awayMode</code> (not a separate "vacation" endpoint) and applies to home diffusers only (<code>wall</code>, <code>plus</code>, <code>mini</code>, <code>luxe</code>). Car diffusers are automatically excluded. Disabling Away Mode sends <code>awayMode: false</code>, which removes any saved geofence on the device in Pura's cloud.
+  </div>
+
+  <h2>Setup</h2>
+  <ol>
+    <li>Add the <strong>Pura Away Mode</strong> driver (<code>pura_away_mode.c4z</code>) to any room in Composer Pro (no Navigator icon is created).</li>
+    <li>Open the driver's <strong>Properties</strong> tab and enter your Pura <strong>Email</strong> and <strong>Password</strong>.</li>
+    <li><em>(Optional)</em> Enter comma-separated names or device IDs in <strong>Target Devices</strong> to control only specific diffusers. Leave blank to control all home diffusers.</li>
+    <li><em>(Optional)</em> Set <strong>Fallback Latitude</strong>, <strong>Fallback Longitude</strong>, and <strong>Fallback Radius (m)</strong> in case a diffuser does not already have a saved <code>deviceLocation</code> in Pura's cloud (required when enabling Away Mode).</li>
+    <li>Go to the <strong>Actions</strong> tab and click <strong>Test Login</strong> to verify authentication and discover your diffusers.</li>
+    <li>In <strong>Programming</strong>, tie your Control4 Vacation Mode / Away triggers to the driver commands:
+      <ul>
+        <li>When entering Vacation Mode &rarr; <strong>Enable Away Mode</strong></li>
+        <li>When exiting Vacation Mode &rarr; <strong>Disable Away Mode</strong></li>
+      </ul>
+    </li>
+  </ol>
+
+  <h2>Properties</h2>
+  <table>
+    <tr><th>Property</th><th>Description</th></tr>
+    <tr><td>Driver Version</td><td>Installed driver version and build date.</td></tr>
+    <tr><td>Status</td><td>Current authentication and Away Mode status across target diffusers.</td></tr>
+    <tr><td>Email / Password</td><td>Your Pura account credentials (uses AWS Cognito <code>USER_PASSWORD_AUTH</code>).</td></tr>
+    <tr><td>Target Devices</td><td>Blank = all home diffusers, or comma-separated diffuser names/IDs.</td></tr>
+    <tr><td>Fallback Latitude / Longitude / Radius (m)</td><td>Used when enabling Away Mode on a device without a stored location.</td></tr>
+    <tr><td>Debug Mode</td><td><code>Off</code> (default) or <code>Print</code> to log HTTP requests and state changes to Lua Output.</td></tr>
+  </table>
+
+  <h2>Commands &amp; Actions</h2>
+  <ul>
+    <li><strong>Enable Away Mode</strong> — Enables Away Mode on all target home diffusers.</li>
+    <li><strong>Disable Away Mode</strong> — Disables Away Mode on all target home diffusers.</li>
+    <li><strong>Toggle Away Mode</strong> — Toggles based on the last known <code>AWAY_MODE_ACTIVE</code> state.</li>
+    <li><strong>Refresh Devices</strong> — Re-fetches diffusers and their current Away Mode status.</li>
+    <li><strong>Test Login</strong> *(Action)* — Forces a fresh Cognito login and refreshes devices.</li>
+    <li><strong>Clear Stored Tokens</strong> *(Action)* — Clears persisted Cognito tokens.</li>
+  </ul>
+
+  <h2>Variables &amp; Events</h2>
+  <ul>
+    <li><strong>Variables:</strong> <code>AWAY_MODE_ACTIVE</code> (BOOL), <code>DEVICE_COUNT</code> (NUMBER), <code>LAST_STATUS</code> (STRING)</li>
+    <li><strong>Events:</strong> <code>Away Mode Enabled</code>, <code>Away Mode Disabled</code>, <code>API Error</code></li>
+  </ul>
+
+  <h2>Support</h2>
+  <p>Open-source MIT driver maintained on GitHub. Based on the API documented by <a href="https://github.com/natekspencer/ha-pura">natekspencer/ha-pura</a> and <a href="https://github.com/natekspencer/pypura">pypura</a>.</p>
+</body>
+</html>

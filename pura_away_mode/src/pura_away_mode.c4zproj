@@ -1,0 +1,8 @@
+<Driver type="c4z" name="pura_away_mode" squishLua="true" manualCompress="false" Encryption="false">
+  <Items>
+    <Item type="file" name="driver.xml" c4zDir="" />
+    <Item type="file" name="driver.lua" c4zDir="" />
+    <Item type="file" name="pura_client.lua" c4zDir="" />
+    <Item type="dir" name="www" c4zDir="www" recurse="true" />
+  </Items>
+</Driver>

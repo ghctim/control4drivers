@@ -1,0 +1,148 @@
+<devicedata>
+  <copyright>Copyright 2026 Greenfield Solutions. MIT License.</copyright>
+  <creator>Greenfield Solutions</creator>
+  <manufacturer>Pura</manufacturer>
+  <name>Pura Away Mode</name>
+  <model>Pura Away Mode (Cloud)</model>
+  <created>12/23/2026 10:30 AM</created>
+  <modified>12/23/2026 10:30 AM</modified>
+  <version>20261223</version>
+  <small>devices_sm/c4.gif</small>
+  <large>devices_lg/c4.gif</large>
+  <control>lua_gen</control>
+  <controlmethod>ip</controlmethod>
+  <driver>DriverWorks</driver>
+  <combo>True</combo>
+  <OnlineCategory>others</OnlineCategory>
+  <proxies>
+    <proxy>pura_away_mode</proxy>
+  </proxies>
+  <minimum_os_version>3.0.0</minimum_os_version>
+  <documentation file="www/documentation/index.html" />
+  <capabilities />
+  <connections />
+  <config>
+    <script file="driver.lua" jit="1" />
+    <documentation file="www/documentation/index.html" />
+    <properties>
+      <property>
+        <name>Driver Version</name>
+        <type>STRING</type>
+        <default>1.0.0 (20261223)</default>
+        <readonly>true</readonly>
+      </property>
+      <property>
+        <name>Status</name>
+        <type>STRING</type>
+        <default>Not Configured</default>
+        <readonly>true</readonly>
+      </property>
+      <property>
+        <name>Email</name>
+        <type>STRING</type>
+        <default></default>
+        <readonly>false</readonly>
+      </property>
+      <property>
+        <name>Password</name>
+        <type>STRING</type>
+        <default></default>
+        <password>true</password>
+        <readonly>false</readonly>
+      </property>
+      <property>
+        <name>Target Devices</name>
+        <type>STRING</type>
+        <default></default>
+        <readonly>false</readonly>
+      </property>
+      <property>
+        <name>Fallback Latitude</name>
+        <type>STRING</type>
+        <default></default>
+        <readonly>false</readonly>
+      </property>
+      <property>
+        <name>Fallback Longitude</name>
+        <type>STRING</type>
+        <default></default>
+        <readonly>false</readonly>
+      </property>
+      <property>
+        <name>Fallback Radius (m)</name>
+        <type>RANGED_INTEGER</type>
+        <minimum>50</minimum>
+        <maximum>5000</maximum>
+        <default>150</default>
+        <readonly>false</readonly>
+      </property>
+      <property>
+        <name>Debug Mode</name>
+        <type>LIST</type>
+        <items>
+          <item>Off</item>
+          <item>Print</item>
+        </items>
+        <default>Off</default>
+        <readonly>false</readonly>
+      </property>
+    </properties>
+    <actions>
+      <action>
+        <name>Enable Away Mode</name>
+        <command>ENABLE_AWAY_MODE</command>
+      </action>
+      <action>
+        <name>Disable Away Mode</name>
+        <command>DISABLE_AWAY_MODE</command>
+      </action>
+      <action>
+        <name>Refresh Devices</name>
+        <command>REFRESH_DEVICES</command>
+      </action>
+      <action>
+        <name>Test Login</name>
+        <command>TEST_LOGIN</command>
+      </action>
+      <action>
+        <name>Clear Stored Tokens</name>
+        <command>CLEAR_TOKENS</command>
+      </action>
+    </actions>
+    <commands>
+      <command>
+        <name>Enable Away Mode</name>
+        <description>Enable Pura Away Mode on target home diffusers (use when entering Control4 Vacation Mode).</description>
+      </command>
+      <command>
+        <name>Disable Away Mode</name>
+        <description>Disable Pura Away Mode on target home diffusers (use when exiting Control4 Vacation Mode).</description>
+      </command>
+      <command>
+        <name>Toggle Away Mode</name>
+        <description>Toggle Pura Away Mode based on the last known state.</description>
+      </command>
+      <command>
+        <name>Refresh Devices</name>
+        <description>Refresh the list of Pura home diffusers and their current Away Mode status.</description>
+      </command>
+    </commands>
+  </config>
+  <events>
+    <event>
+      <id>1</id>
+      <name>Away Mode Enabled</name>
+      <description>Pura Away Mode was enabled on target diffusers.</description>
+    </event>
+    <event>
+      <id>2</id>
+      <name>Away Mode Disabled</name>
+      <description>Pura Away Mode was disabled on target diffusers.</description>
+    </event>
+    <event>
+      <id>3</id>
+      <name>API Error</name>
+      <description>A Pura or Cognito API request failed.</description>
+    </event>
+  </events>
+</devicedata>
