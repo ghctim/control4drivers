@@ -4,6 +4,10 @@ Download ready-to-install `.c4z` drivers below, or view full version history on 
 
 ## Latest Builds
 
+- **Sega Genesis AV Source Driver (v1.0.0 / Build 100):**
+  - Latest `.c4z`: [sega_genesis_av_source.c4z](sega_genesis_av_source.c4z)
+  - v1.0.0 archive: [sega_genesis_av_source/v1.0.0/sega_genesis_av_source.c4z](sega_genesis_av_source/v1.0.0/sega_genesis_av_source.c4z) ([Release Notes](sega_genesis_av_source/v1.0.0/RELEASE_NOTES.md))
+
 - **Nintendo Entertainment System (NES) AV Source Driver (v1.0.1 / Build 101):**
   - Latest `.c4z`: [nes_av_source.c4z](nes_av_source.c4z)
   - v1.0.1 archive: [nes_av_source/v1.0.1/nes_av_source.c4z](nes_av_source/v1.0.1/nes_av_source.c4z) ([Release Notes](nes_av_source/v1.0.1/RELEASE_NOTES.md))
